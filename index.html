@@ -387,20 +387,6 @@
       will-change: transform, opacity;
       transition: opacity 0.45s ease, filter 0.6s var(--ease-framer);
     }
-  .split-hero-photo-frame img {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: var(--hero-photo-pos, center center);
-      filter: grayscale(100%) contrast(1.06);
-      opacity: 0;
-      transform: scale(1.07);
-      will-change: transform, opacity;
-      transition: opacity 0.45s ease, filter 0.6s var(--ease-framer);
-    }
 
     .split-hero-photo-frame img.loaded {
       opacity: 1;
@@ -431,20 +417,20 @@
       will-change: opacity, transform;
     }
 
-    /* Split Words flanking the centered photo frame at scroll=0 (3-col symmetrical grid) */
+    /* Split Words flanking the centered photo frame at scroll=0 */
     .split-hero-stage {
       position: absolute;
       inset: 0;
       z-index: 3;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
+      justify-content: center;
       pointer-events: none;
-      padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+      padding-inline: 1rem;
     }
 
     .split-hero-word {
-      font-size: clamp(1.9rem, 5.4vw, 5.35rem);
+      font-size: clamp(2.2rem, 7.2vw, 6.4rem);
       font-weight: 500;
       line-height: 0.96;
       letter-spacing: -0.045em;
@@ -454,23 +440,11 @@
       white-space: nowrap;
     }
 
-    #split-word-left {
-      justify-self: end;
-      text-align: right;
-    }
-
-    #split-word-right {
-      justify-self: start;
-      text-align: left;
-    }
-
     .split-hero-spacer {
       flex-shrink: 0;
-      width: 300px;
+      width: 280px;
       height: 1px;
     }
-
-
 
     /* Scroll Prompt at bottom (fades out once scrolling begins) */
     .split-hero-scroll-cue {
@@ -523,7 +497,7 @@
         min-height: 185vh;
       }
       .split-hero-word {
-        font-size: clamp(1.2rem, 5.2vw, 1.95rem);
+        font-size: clamp(1.65rem, 7.6vw, 2.5rem);
       }
       .split-hero-bottom-role {
         text-align: left;
@@ -694,12 +668,7 @@
     }
 
     .hero-banner-photo.loaded {
-      opacity: 0.86;
-    }
-
-    .hero-banner-photo.fit-contain {
-      object-fit: contain;
-      padding: clamp(1.25rem, 4vw, 3rem);
+      opacity: 0.52;
     }
 
     .hero-banner-scrim {
@@ -707,20 +676,12 @@
       inset: 0;
       z-index: 1;
       background: linear-gradient(
-        180deg,
-        rgba(12, 13, 18, 0.28) 0%,
-        rgba(12, 13, 18, 0.42) 45%,
-        rgba(12, 13, 18, 0.88) 100%
+        135deg,
+        rgba(12, 13, 18, 0.84) 0%,
+        rgba(18, 20, 27, 0.56) 52%,
+        rgba(28, 17, 15, 0.78) 100%
       );
       pointer-events: none;
-    }
-
-    .hero-banner-blueprint {
-      transition: opacity 0.55s var(--ease-framer);
-    }
-
-    .hero-banner-blueprint.banner-loaded {
-      opacity: 0.08 !important;
     }
 
     /* ==========================================================================
@@ -951,26 +912,13 @@
     }
 
     .signature-path {
-      stroke-dasharray: 1800;
-      stroke-dashoffset: 1800;
-      transition: stroke-dashoffset var(--sig-dur, 1.6s) cubic-bezier(0.32, 0.04, 0.18, 1);
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.32, 0.04, 0.18, 1);
     }
 
     .signature-path.drawn {
       stroke-dashoffset: 0;
-    }
-
-    .signature-dot {
-      opacity: 0;
-      transform: scale(0.2);
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: opacity 0.25s ease, transform 0.32s var(--ease-framer);
-    }
-
-    .signature-dot.drawn {
-      opacity: 1;
-      transform: scale(1);
     }
 
     /* ==========================================================================
@@ -1089,9 +1037,8 @@
       transform: none !important;
     }
 
-    html[data-motion="off"] .signature-dot {
-      opacity: 1 !important;
-      transform: scale(1) !important;
+    html[data-motion="off"] .signature-path {
+      stroke-dashoffset: 0 !important;
     }
 
     html[data-motion="off"] .hero-expand-frame {
@@ -1572,12 +1519,7 @@
           </div>
         </div>
       </section>
-              <!-- FOTO BANNER: Upload ke GitHub dengan nama banner.png (otomatis deteksi .png/.jpeg/.jpg/.webp) -->
-              <img id="hero-banner-img" src="" alt="Infrastructure & Facility Operations Showcase" class="hero-banner-photo" />
-              <div class="hero-banner-scrim"></div>
 
-              <!-- Crisp Architectural Blueprint SVG Backdrop (otomatis meredup saat banner.png berhasil dimuat) -->
-              <svg id="hero-banner-blueprint" class="hero-banner-blueprint absolute inset-0 z-[2] w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" fill="none">
       <!-- ====================================================================
            SECTION 2: SCROLL-EXPANDING HERO SHOWCASE WINDOW
            Upload foto dengan nama: banner.jpeg (otomatis deteksi .jpeg/.jpg/.png/.webp)
@@ -1587,7 +1529,12 @@
           <div id="hero-expand-frame" class="hero-expand-frame">
             <div class="relative min-h-[340px] sm:min-h-[430px] lg:min-h-[510px] flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden"
                  style="background: linear-gradient(135deg, #121318 0%, #191B22 48%, #211715 100%); color: #F5F4F0;">
+              <!-- FOTO BANNER: Upload ke GitHub dengan nama banner.jpeg (atau banner.jpg / banner.png) -->
+              <img id="hero-banner-img" src="" alt="Infrastructure & Facility Operations Showcase" class="hero-banner-photo" />
+              <div class="hero-banner-scrim"></div>
 
+              <!-- Crisp Architectural Blueprint SVG Backdrop -->
+              <svg class="absolute inset-0 z-[2] w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" fill="none">
                 <g stroke="rgba(255,255,255,0.22)" stroke-width="0.8">
                   <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200" />
                   <path d="M150 0V540M300 0V540M450 0V540M600 0V540M750 0V540M900 0V540M1050 0V540" />
@@ -1653,36 +1600,18 @@
                   </button>
                 </div>
                 <div class="p-4 rounded-2xl border" style="background: var(--surface-1); border-color: var(--border);">
-                  <svg viewBox="0 0 360 142" class="w-full max-w-[300px] h-24" fill="none" aria-label="Amri Imaduddin Handwritten Signature">
-                    <!-- Stroke 1: Lengkungan besar kiri + tubuh tanda tangan utama + 3 tarikan naik + ekor kanan -->
-                    <path id="signature-stroke-1" class="signature-path" style="--sig-dur: 1.95s;"
-                          d="M 34 74 C 42 46, 98 22, 146 27 C 166 29, 174 44, 165 60 C 149 86, 84 118, 60 114 C 46 111, 56 90, 86 71 C 115 53, 149 45, 163 51 C 171 55, 152 79, 139 92 C 149 79, 165 63, 173 63 C 178 63, 168 81, 166 84 C 172 78, 180 68, 184 70 C 186 72, 182 80, 188 78 C 194 76, 198 72, 193 80 C 189 86, 186 88, 194 82 C 202 74, 208 68, 205 73 C 199 84, 192 94, 202 92 C 213 89, 217 69, 212 52 C 208 42, 204 34, 204 34 C 204 34, 210 54, 214 70 C 216 82, 212 92, 220 90 C 228 86, 232 62, 228 40 C 226 28, 222 18, 222 18 C 222 18, 228 42, 230 68 C 231 82, 224 92, 218 88 C 214 84, 220 72, 228 70 C 234 54, 234 36, 234 36 C 234 36, 242 56, 246 76 C 248 84, 244 88, 242 82 C 240 76, 246 70, 250 72 C 254 74, 256 68, 260 68 C 264 68, 264 80, 270 78 C 274 76, 276 70, 278 72 C 280 76, 286 78, 304 75 C 314 73, 320 70, 324 68"
-                          stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Titik atas pada tanda tangan utama -->
-                    <circle id="signature-dot-1" class="signature-dot" cx="270" cy="56" r="3.4" fill="var(--accent)" />
-                    <!-- Stroke 2: Huruf 'A' pada "Amri" -->
-                    <path id="signature-stroke-2" class="signature-path" style="--sig-dur: 0.45s;"
-                          d="M 210 124 C 214 114, 220 100, 225 96 C 229 102, 233 114, 233 123"
-                          stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Stroke 3: Garis tengah 'A' -->
-                    <path id="signature-stroke-3" class="signature-path" style="--sig-dur: 0.25s;"
-                          d="M 213 116 C 221 114, 228 113, 236 113"
-                          stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Stroke 4: Huruf 'm' -->
-                    <path id="signature-stroke-4" class="signature-path" style="--sig-dur: 0.48s;"
-                          d="M 241 120 C 241 114, 243 108, 247 109 C 250 110, 250 116, 250 119 C 251 113, 254 108, 258 109 C 261 110, 261 117, 261 120"
-                          stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Stroke 5: Huruf 'r' -->
-                    <path id="signature-stroke-5" class="signature-path" style="--sig-dur: 0.3s;"
-                          d="M 267 120 C 267 114, 268 110, 273 110 C 276 110, 279 111, 281 111"
-                          stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Stroke 6: Batang huruf 'i' -->
-                    <path id="signature-stroke-6" class="signature-path" style="--sig-dur: 0.22s;"
-                          d="M 285 110 C 285 114, 285 117, 286 120"
-                          stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Titik huruf 'i' pada "Amri" -->
-                    <circle id="signature-dot-2" class="signature-dot" cx="285.5" cy="102" r="2.3" fill="var(--accent)" />
+                  <svg viewBox="0 0 360 88" class="w-full max-w-[280px] h-16" fill="none" aria-label="Amri Imaduddin Signature">
+                    <path id="signature-stroke-1" class="signature-path"
+                          d="M16 68 C 28 24, 44 12, 50 14 C 54 16, 46 66, 56 66 C 64 66, 68 38, 76 42 C 82 45, 78 64, 86 64 C 94 64, 98 40, 108 42 C 116 44, 112 63, 122 62 C 132 61, 138 40, 146 42 C 154 44, 152 62, 162 60 C 170 58, 174 44, 178 44 C 182 44, 180 61, 188 60"
+                          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path id="signature-stroke-2" class="signature-path"
+                          d="M28 50 C 42 46, 58 44, 68 45 M 204 26 C 202 44, 198 62, 200 66 M 214 58 C 222 40, 232 42, 234 56 C 236 44, 248 40, 252 56 C 258 42, 270 42, 274 58 C 282 46, 294 24, 298 20 C 296 38, 292 60, 302 60 C 312 60, 324 44, 338 56"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path id="signature-stroke-3" class="signature-path"
+                          d="M18 78 C 110 71, 225 69, 344 74"
+                          stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
                   </svg>
+                  <div class="font-mono-meta text-[10px] mt-1" style="color: var(--text-muted);">
                     MUHAMMAD AMRI IMADUDDIN AL MAGHRIBI, S.T.
                   </div>
                 </div>
@@ -2024,13 +1953,8 @@
     const SHARED_ASSETS = {
       logoUrl: "logo.png",
       heroPhotoUrl: "foto1.jpeg",
-      /* Atur titik fokus crop foto pertama ("center center" = pas tengah; bisa diganti misal "center 35%" jika wajah agak di atas) */
-      heroPhotoPosition: "center center",
       lanyardPhotoUrl: "foto2.jpeg",
-      /* Banner berformat PNG (otomatis cek banner.png terlebih dahulu, lalu fallback .jpeg/.jpg/.webp) */
-      heroBannerUrl: "banner.png",
-      /* Ganti ke "contain" jika banner.png Anda berupa grafis/logo transparan agar tidak terpotong; biarkan "cover" untuk foto penuh */
-      heroBannerFit: "cover",
+      heroBannerUrl: "banner.jpeg",
       linkedin: "https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id",
       email: "amriimaduddin@gmail.com",
       portfolioUrl: "https://amriimaduddin.github.io/CV"
@@ -3144,12 +3068,8 @@
         );
 
         // FOTO 1: Opening Split-Hero ("Amri [foto1.jpeg] Imaduddin")
-        const heroPortraitEl = document.getElementById('hero-portrait-img');
-        if (heroPortraitEl && p.heroPhotoPosition) {
-          heroPortraitEl.style.setProperty('--hero-photo-pos', p.heroPhotoPosition);
-        }
         loadSmartImage(
-          heroPortraitEl,
+          document.getElementById('hero-portrait-img'),
           p.heroPhotoUrl || p.lanyardPhotoUrl,
           document.getElementById('hero-portrait-fallback')
         );
@@ -3161,20 +3081,12 @@
           document.getElementById('lanyard-photo-fallback')
         );
 
-        // FOTO BANNER: Scroll-Expanding Showcase Window ("banner.png")
-        const bannerImgEl = document.getElementById('hero-banner-img');
-        if (bannerImgEl) {
-          bannerImgEl.classList.toggle('fit-contain', p.heroBannerFit === 'contain');
-        }
+        // FOTO BANNER: Scroll-Expanding Showcase Window ("banner.jpeg")
         loadSmartImage(
-          bannerImgEl,
-          p.heroBannerUrl,
-          null,
-          () => {
-            const bp = document.getElementById('hero-banner-blueprint');
-            if (bp) bp.classList.add('banner-loaded');
-          }
+          document.getElementById('hero-banner-img'),
+          p.heroBannerUrl
         );
+      }
 
       document.getElementById('footer-year').textContent = new Date().getFullYear();
     }
@@ -3741,20 +3653,14 @@
         const vw = sticky.clientWidth || window.innerWidth;
         const vh = sticky.clientHeight || (window.innerHeight - 68);
 
-        // Initial centered portrait window dimensions (perfectly centered between "Amri" and "Imaduddin")
+        // Initial centered portrait window dimensions (between "Amri" and "Imaduddin")
         const isMobile = vw < 640;
-        const initW = isMobile
-          ? Math.min(132, Math.max(96, vw * 0.30))
-          : Math.min(310, Math.max(195, vw * 0.22));
-        const initH = isMobile
-          ? initW * 1.06
-          : Math.min(vh * 0.48, initW * 1.02);
-        const sideGap = isMobile ? 12 : Math.round(Math.min(32, Math.max(18, vw * 0.022)));
+        const initW = isMobile ? Math.min(148, vw * 0.34) : Math.min(340, Math.max(210, vw * 0.25));
+        const initH = isMobile ? initW * 1.06 : Math.min(vh * 0.52, initW * 1.02);
 
         if (spacer) {
-          spacer.style.width = `${Math.round(initW + sideGap * 2)}px`;
+          spacer.style.width = `${Math.round(initW + (isMobile ? 22 : 52))}px`;
         }
-
 
         const rect = section.getBoundingClientRect();
         const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -4156,57 +4062,17 @@
       });
     }
 
-   let signatureTimers = [];
     function drawSignature() {
-      signatureTimers.forEach(t => clearTimeout(t));
-      signatureTimers = [];
-
-      const sequence = [
-        { id: 'signature-stroke-1', delay: 0 },
-        { id: 'signature-dot-1', delay: 1720 },
-        { id: 'signature-stroke-2', delay: 1850 },
-        { id: 'signature-stroke-3', delay: 2220 },
-        { id: 'signature-stroke-4', delay: 2420 },
-        { id: 'signature-stroke-5', delay: 2840 },
-        { id: 'signature-stroke-6', delay: 3080 },
-        { id: 'signature-dot-2', delay: 3260 }
+      const strokes = [
+        document.getElementById('signature-stroke-1'),
+        document.getElementById('signature-stroke-2'),
+        document.getElementById('signature-stroke-3')
       ];
-
-      sequence.forEach(({ id }) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.remove('drawn');
-        if (typeof el.getTotalLength === 'function') {
-          const len = Math.ceil(el.getTotalLength()) + 8;
-          el.style.strokeDasharray = `${len}`;
-          el.style.strokeDashoffset = `${len}`;
-        }
-      });
-
-      if (!isMotionEnabled()) {
-        sequence.forEach(({ id }) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.classList.add('drawn');
-          if (typeof el.getTotalLength === 'function') el.style.strokeDashoffset = '0';
-        });
-        return;
-      }
-
-      // Trigger reflow so stroke-dashoffset resets cleanly before re-drawing
-      const firstEl = document.getElementById('signature-stroke-1');
-      if (firstEl) void firstEl.getBoundingClientRect();
-
-      sequence.forEach(({ id, delay }) => {
-        const timer = setTimeout(() => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.classList.add('drawn');
-          if (typeof el.getTotalLength === 'function') {
-            el.style.strokeDashoffset = '0';
-          }
-        }, delay);
-        signatureTimers.push(timer);
+      strokes.forEach((s, idx) => {
+        if (!s) return;
+        s.classList.remove('drawn');
+        void s.offsetWidth;
+        setTimeout(() => s.classList.add('drawn'), idx * 380);
       });
     }
 
