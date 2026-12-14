@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-motion="on">
 <head>
@@ -291,12 +290,20 @@
     }
 
     .split-hero-photo-frame img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
       filter: grayscale(100%) contrast(1.06);
-      transition: filter 0.6s var(--ease-framer), transform 0.6s var(--ease-framer);
+      opacity: 0;
+      transition: opacity 0.45s ease, filter 0.6s var(--ease-framer), transform 0.6s var(--ease-framer);
+    }
+
+    .split-hero-photo-frame img.loaded {
+      opacity: 1;
     }
 
     .split-hero-photo-frame:hover img {
@@ -375,6 +382,22 @@
       transform-style: preserve-3d;
       overflow: hidden;
       transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .lanyard-photo-img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .lanyard-photo-img.loaded {
+      opacity: 1;
     }
 
     /* Finish Modes (Gloss, Linen, Matte) — Direct replication of PERSONA 27 properties */
@@ -495,23 +518,41 @@
     .work-panel-bg {
       position: absolute;
       inset: 0;
+      z-index: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.8s var(--ease-framer), filter 0.5s ease;
     }
 
-    .work-panel:hover .work-panel-bg {
+    .work-panel-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.8s var(--ease-framer), filter 0.5s ease;
+    }
+
+    .work-panel-photo.loaded {
+      opacity: 1;
+    }
+
+    .work-panel:hover .work-panel-bg,
+    .work-panel:hover .work-panel-photo {
       transform: scale(1.045);
     }
 
     .work-panel-scrim {
       position: absolute;
       inset: 0;
+      z-index: 2;
       background: linear-gradient(
         180deg,
-        rgba(11, 11, 13, 0.28) 0%,
-        rgba(11, 11, 13, 0.15) 38%,
+        rgba(11, 11, 13, 0.32) 0%,
+        rgba(11, 11, 13, 0.16) 38%,
         rgba(11, 11, 13, 0.88) 100%
       );
       pointer-events: none;
@@ -989,13 +1030,13 @@
             </span>
           </div>
 
-          <!-- Center Split Typography + Scroll-Shrinking Portrait (FOTO 1: foto1.jpg) -->
+          <!-- Center Split Typography + Scroll-Shrinking Portrait (FOTO 1: foto1.jpeg) -->
           <div class="container-p27 split-hero-stage">
             <span id="split-word-left" class="split-hero-word">Amri</span>
 
             <div id="split-hero-photo-frame" class="split-hero-photo-frame">
-              <img id="hero-portrait-img" src="" alt="Amri Imaduddin Portrait" class="hidden" />
-              <!-- High-Contrast Monochrome Studio Portrait Placeholder (auto-hidden when foto1.jpg loads) -->
+              <img id="hero-portrait-img" src="" alt="Amri Imaduddin Portrait" />
+              <!-- High-Contrast Monochrome Studio Portrait Placeholder (auto-covered when foto1.jpeg loads) -->
               <div id="hero-portrait-fallback" class="w-full h-full relative flex flex-col justify-between p-4 sm:p-5 select-none"
                    style="background: radial-gradient(circle at 50% 34%, #34343B 0%, #18181C 62%, #0E0E11 100%); color: #F5F4F0;">
                 <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 300 312" fill="none">
@@ -1097,9 +1138,9 @@
                   </div>
                   <div class="col-span-2 sm:col-span-1">
                     <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">PORTFOLIO SUITE</div>
-                    <a id="hero-suite-link" href="https://facilityeast1.github.io" target="_blank" rel="noopener noreferrer"
+                    <a id="hero-suite-link" href="https://amriimaduddin.github.io/CV" target="_blank" rel="noopener noreferrer"
                        class="text-sm font-medium mt-1 inline-flex items-center gap-1 hover:underline" style="color: var(--accent);">
-                      <span>facilityeast1.github.io</span>
+                      <span>amriimaduddin.github.io/CV</span>
                       <span class="arrow-shift">↗</span>
                     </a>
                   </div>
@@ -1107,7 +1148,7 @@
               </div>
             </div>
 
-            <!-- Right 5 Columns: 3D Throwable Lanyard Credential Stage (FOTO 2: foto2.jpg) -->
+            <!-- Right 5 Columns: 3D Throwable Lanyard Credential Stage (FOTO 2: foto2.jpeg) -->
             <div class="lg:col-span-5 flex flex-col gap-3 reveal">
               <div id="lanyard-stage" class="lanyard-stage">
                 <!-- Anchor Hardware Mount -->
@@ -1141,11 +1182,11 @@
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold" style="background: var(--accent); color: #FFF;">MANAGER</span>
                     </div>
 
-                    <!-- Profile Photo Frame (FOTO 2: foto2.jpg) -->
+                    <!-- Profile Photo Frame (FOTO 2: foto2.jpeg) -->
                     <div class="relative w-full aspect-[4/4.2] rounded-xl overflow-hidden mb-3.5 border"
                          style="border-color: rgba(255,255,255,0.12); background: #222228;">
-                      <img id="lanyard-photo" src="" alt="Muhammad Amri Imaduddin Al Maghribi" class="w-full h-full object-cover hidden" style="object-position: center 20%;" />
-                      <!-- Built-in Architectural Portrait Fallback when foto2.jpg is not uploaded yet -->
+                      <img id="lanyard-photo" src="" alt="Muhammad Amri Imaduddin Al Maghribi" class="lanyard-photo-img" />
+                      <!-- Built-in Architectural Portrait Fallback when foto2.jpeg is not loaded yet -->
                       <div id="lanyard-photo-fallback" class="w-full h-full flex flex-col items-center justify-between p-4 relative"
                            style="background: linear-gradient(145deg, #1E1F26 0%, #121216 55%, #2A1916 100%);">
                         <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 240 240" fill="none">
@@ -1277,7 +1318,7 @@
                 </div>
                 <div class="lg:col-span-4 lg:text-right">
                   <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111113] text-sm font-medium hover:bg-[#E54D2E] hover:text-white transition-colors">
-                    <span>Explore 6 Case Studies</span>
+                    <span>Explore 5 Case Studies</span>
                     <span class="arrow-shift">↗</span>
                   </a>
                 </div>
@@ -1348,7 +1389,7 @@
       </section>
 
       <!-- ====================================================================
-           SECTION 4: SELECTED WORK — INTERACTIVE EXPANDING ROW (6 CASE STUDIES)
+           SECTION 4: SELECTED WORK — INTERACTIVE EXPANDING ROW (5 CASE STUDIES)
            ==================================================================== -->
       <section id="work" class="section-p27">
         <div class="container-p27">
@@ -1371,7 +1412,7 @@
           <div class="mt-4 flex items-center justify-between text-xs font-mono-meta" style="color: var(--text-muted);">
             <span class="hidden lg:inline">HOVER ANY PANEL TO EXPAND · CLICK FOR FULL CASE STUDY</span>
             <span class="lg:hidden">SWIPE HORIZONTALLY · TAP CARD FOR DETAILS</span>
-            <span id="project-count-label">06 PROJECTS</span>
+            <span id="project-count-label">05 PROJECTS</span>
           </div>
         </div>
       </section>
@@ -1509,7 +1550,7 @@
                     </div>
                     <span class="arrow-shift">↗</span>
                   </a>
-                  <a id="contact-apps-link" href="https://facilityeast1.github.io" target="_blank" rel="noopener noreferrer"
+                  <a id="contact-apps-link" href="https://amriimaduddin.github.io/CV" target="_blank" rel="noopener noreferrer"
                      class="p-4 rounded-2xl border flex items-center justify-between hover:border-[var(--border-strong)] transition-colors"
                      style="background: var(--surface-1); border-color: var(--border);">
                     <div>
@@ -1607,7 +1648,7 @@
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="project-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="flex items-center justify-between px-6 py-5 border-b" style="border-color: var(--border);">
-      <div class="font-mono-meta text-[11px]" style="color: var(--accent);" id="drawer-index">CASE STUDY 01 / 06</div>
+      <div class="font-mono-meta text-[11px]" style="color: var(--accent);" id="drawer-index">CASE STUDY 01 / 05</div>
       <button type="button" id="btn-close-drawer" class="p27-icon-btn" aria-label="Close Case Study">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1643,8 +1684,9 @@
     /**
      * ========================================================================
      * 1. SINGLE SOURCE OF TRUTH — CV_DATA
-     * Upload file bernama `foto1.jpg` dan `foto2.jpg` di folder utama GitHub
-     * (sejajar dengan index.html) agar langsung tampil otomatis!
+     * - Foto Hero Atas  : foto1.jpeg (otomatis mendeteksi .jpeg / .jpg / .png)
+     * - Foto 3D Lanyard : foto2.jpeg (otomatis mendeteksi .jpeg / .jpg / .png)
+     * - Foto 5 Proyek   : proyek1.jpeg s/d proyek5.jpeg (otomatis .jpeg/.jpg/.png)
      * ========================================================================
      */
     const CV_DATA = {
@@ -1656,12 +1698,12 @@
         location: "Semarang, Central Java, Indonesia",
         linkedin: "https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id",
         email: "amriimaduddin@gmail.com",
-        portfolioUrl: "https://facilityeast1.github.io",
-        /* FOTO 1: Tampil di Hero Pembuka ("Amri [FOTO 1] Imaduddin" yang mengecil saat scroll) */
-        heroPhotoUrl: "foto1.jpg",
-        /* FOTO 2: Tampil di Kartu ID Card 3D Lanyard yang bisa ditarik & dilempar */
-        lanyardPhotoUrl: "foto2.jpg",
-        /* OPSIONAL: GANTI URL FOTO BANNER HERO FULL-BLEED DI SINI */
+        portfolioUrl: "https://amriimaduddin.github.io/CV/",
+        /* FOTO 1: Hero Pembuka ("Amri [FOTO 1] Imaduddin") */
+        heroPhotoUrl: "foto1.jpeg",
+        /* FOTO 2: Kartu ID 3D Lanyard */
+        lanyardPhotoUrl: "foto2.jpeg",
+        /* OPSIONAL: Foto Banner Hero Full-Bleed */
         heroBannerUrl: "",
         summary: "Results-driven Civil Engineering graduate and Facility Management leader with progressive expertise spanning multi-branch telecom infrastructure operations, MEP systems standardization, high-rise structural inspection, and national transportation engineering. Currently leading Facility Management for Area East 1 (Central Java & Yogyakarta) at PT. Supra Primatama Nusantara (Biznet), uniting rigorous civil and MEP governance with in-house web application automation to elevate operational uptime, regulatory safety compliance, and cost efficiency."
       },
@@ -1670,7 +1712,7 @@
         { value: "4", suffix: " ROs", label: "Regional Coverage", detail: "RO 07 · 08 · 20 · 21 (Jateng & DIY)" },
         { value: "7", suffix: "+", label: "Years Engineering", detail: "Civil, Infrastructure & Facility Ops" },
         { value: "3.75", suffix: "", label: "Civil Eng. GPA", detail: "Universitas Jember (Scale 4.00)" },
-        { value: "6", suffix: "", label: "Flagship Projects", detail: "Technocenter, Infra & Digital Suite" }
+        { value: "5", suffix: "", label: "Flagship Projects", detail: "Technocenter, High-Rise & Infra" }
       ],
 
       wheelDisciplines: [
@@ -1741,7 +1783,7 @@
           id: "jasamarga",
           company: "PT Jasa Marga (Persero) Tbk & CV Abyakta Consultant",
           role: "Transportation Engineering Surveyor / Road Inventory Surveyor",
-          period: "2018 – 2021",
+          period: "2020",
           location: "Trans Java Toll Corridor (Probolinggo – Banyuwangi)",
           type: "Infrastructure Study",
           bullets: [
@@ -1774,59 +1816,19 @@
         }
       ],
 
+      /* 5 SELECTED PROJECTS — Masing-masing memakai foto berbeda (proyek1.jpeg s/d proyek5.jpeg) */
       projects: [
         {
-          id: "east1-suite",
-          index: "01",
-          title: "Facility East 1 Command Center & Digital Engineering Suite",
-          shortTitle: "East 1 Digital Suite",
-          category: "Digital Suite",
-          year: "2024 – Present",
-          role: "Creator & Lead Developer",
-          location: "Central Java & DIY (Cloud Web Suite)",
-          /* GANTI URL THUMBNAIL PROYEK DI SINI (kosongkan "" untuk poster grafis arsitektural) */
-          imageUrl: "",
-          palette: ["#111824", "#18283B", "#E54D2E"],
-          summary: "In-house operational web application ecosystem powering multi-branch facility operations and structural calculations across East 1.",
-          scope: "Architected and deployed an integrated suite of production web apps built on Google Apps Script and GitHub Pages: Branch Issue Tracker, Electrical Panel Monitoring, Automated UPS Battery PDF Maintenance Report Generator, AHSP 2025/2026 BOQ Calculator, SNI 2847:2019 Reinforced Concrete Calculator, and an AI Troubleshooting Assistant.",
-          deliverables: [
-            "Automated PDF maintenance report engine for UPS battery & electrical panel audits",
-            "AHSP 2025/2026 BOQ/RAB estimator & SNI 2847:2019 reinforced concrete calculation suite",
-            "Centralized branch issue tracking & AI field technician troubleshooting assistant"
-          ],
-          tags: ["Google Apps Script", "GitHub Pages", "Automated PDF", "SNI 2847:2019", "AI Assistant"],
-          liveUrl: "https://facilityeast1.github.io"
-        },
-        {
-          id: "btc-jogja",
-          index: "02",
-          title: "Biznet Technocenter Yogyakarta Jefferson",
-          shortTitle: "BTC Yogyakarta",
-          category: "Facility & MEP",
-          year: "2023 – 2024",
-          role: "Civil & Facility Engineer",
-          location: "Yogyakarta, DIY",
-          imageUrl: "",
-          palette: ["#1B1917", "#2E251F", "#D97706"],
-          summary: "Civil supervision, building infrastructure readiness, and mission-critical MEP systems standardization for a flagship Technocenter.",
-          scope: "Led technical civil inspections, interior/architectural readiness validation, and strict standardization of electrical power distribution, Daikin HVAC performance, and fire safety systems.",
-          deliverables: [
-            "Civil & architectural fit-out supervision and punch-list rectification",
-            "MEP system commissioning (Electrical Panels, Daikin HVAC, UPS & Fire Safety)",
-            "Preventive maintenance baseline & formal technical handover (BAST)"
-          ],
-          tags: ["Technocenter", "MEP Standardization", "Civil Supervision", "Commissioning"]
-        },
-        {
           id: "btc-semarang",
-          index: "03",
+          index: "01",
           title: "Biznet Technocenter Semarang",
           shortTitle: "BTC Semarang",
           category: "Facility & MEP",
-          year: "2022 – 2024",
+          year: "2024 – 2025",
           role: "Civil & Facility Supervisor",
           location: "Semarang, Central Java",
-          imageUrl: "",
+          /* FOTO PROYEK 1: Upload ke GitHub dengan nama proyek1.jpeg (atau .jpg / .png) */
+          imageUrl: "proyek1.jpeg",
           palette: ["#141B19", "#1E302A", "#10B981"],
           summary: "Comprehensive facility readiness, electrical/HVAC/fire-safety compliance, and operational launch governance.",
           scope: "Supervised facility infrastructure readiness, critical MEP equipment installation and load testing, safety compliance, and technical readiness leading into the Semarang Technocenter grand opening.",
@@ -1838,6 +1840,48 @@
           tags: ["Facility Supervision", "HVAC & Electrical", "Fire Safety", "Grand Opening"]
         },
         {
+          id: "btc-jogja",
+          index: "02",
+          title: "Biznet Technocenter Yogyakarta Jefferson",
+          shortTitle: "BTC Yogyakarta",
+          category: "Facility & MEP",
+          year: "2023 – 2024",
+          role: "Civil & Facility Engineer",
+          location: "Yogyakarta, DIY",
+          /* FOTO PROYEK 2: Upload ke GitHub dengan nama proyek2.jpeg (atau .jpg / .png) */
+          imageUrl: "proyek2.jpeg",
+          palette: ["#1B1917", "#2E251F", "#D97706"],
+          summary: "Civil supervision, building infrastructure readiness, and mission-critical MEP systems standardization for a flagship Technocenter.",
+          scope: "Led technical civil inspections, interior/architectural readiness validation, and strict standardization of electrical power distribution, Daikin HVAC performance, and fire safety systems.",
+          deliverables: [
+            "Civil & architectural fit-out supervision and punch-list rectification",
+            "MEP system commissioning (Electrical Panels, Daikin HVAC, UPS & Fire Safety)",
+            "Preventive maintenance baseline & formal technical handover (BAST)"
+          ],
+          tags: ["Technocenter", "MEP Standardization", "Civil Supervision", "Commissioning"]
+        },
+        {
+          id: "p3tgai-pupr",
+          index: "03",
+          title: "P3-TGAI Irrigation Program (Ministry of PUPR)",
+          shortTitle: "PUPR P3-TGAI",
+          category: "Civil & Infra",
+          year: "2021 – 2022",
+          role: "Community Facilitator (TPM) & Validator",
+          location: "Indonesia (Kementerian PUPR)",
+          /* FOTO PROYEK 3: Upload ke GitHub dengan nama proyek3.jpeg (atau .jpg / .png) */
+          imageUrl: "proyek3.jpeg",
+          palette: ["#131C1E", "#1A3238", "#06B6D4"],
+          summary: "Technical design facilitation, RAB cost validation, and construction quality assurance for tertiary irrigation networks.",
+          scope: "Validated P3A farmer groups, supervised technical drawings and cost estimates (RAB), monitored tertiary irrigation canal construction quality, and delivered compliant physical & administrative reporting.",
+          deliverables: [
+            "Site survey, technical drawing preparation & RAB cost validation",
+            "Field construction quality supervision of tertiary irrigation channels",
+            "Full physical & financial compliance reporting to Kementerian PUPR"
+          ],
+          tags: ["Water Resources", "RAB Validation", "Quality Control", "Kementerian PUPR"]
+        },
+        {
           id: "grand-shamaya",
           index: "04",
           title: "Grand Shamaya Apartment (PT PP Persero Tbk)",
@@ -1846,7 +1890,8 @@
           year: "2020",
           role: "Civil Engineering Intern",
           location: "Surabaya, East Java",
-          imageUrl: "",
+          /* FOTO PROYEK 4: Upload ke GitHub dengan nama proyek4.jpeg (atau .jpg / .png) */
+          imageUrl: "proyek4.jpeg",
           palette: ["#1A1924", "#2D2A42", "#8B5CF6"],
           summary: "High-rise residential structural inspection, shop drawing verification, formwork analysis, and quantity surveying.",
           scope: "Contributed to site engineering operations for a high-rise residential tower in Surabaya—covering shop drawing review, structural formwork engineering checks, volume quantity surveying, and on-site structural inspections.",
@@ -1863,10 +1908,11 @@
           title: "Trans Java Toll Road Study (Probolinggo–Banyuwangi)",
           shortTitle: "Trans Java Toll",
           category: "Civil & Infra",
-          year: "2018 – 2021",
+          year: "2020",
           role: "Transportation Engineering Surveyor",
           location: "East Java Corridor",
-          imageUrl: "",
+          /* FOTO PROYEK 5: Upload ke GitHub dengan nama proyek5.jpeg (atau .jpg / .png) */
+          imageUrl: "proyek5.jpeg",
           palette: ["#181A1F", "#282E38", "#64748B"],
           summary: "Road Inventory Survey and highway traffic capacity analysis supporting Trans Java Toll Road infrastructure planning.",
           scope: "Executed transportation engineering field surveys and Road Inventory Surveys in collaboration with PT Jasa Marga (Persero) Tbk and CV Abyakta Consultant for the Probolinggo–Banyuwangi corridor.",
@@ -1876,26 +1922,6 @@
             "Technical baseline dataset for toll road feasibility & planning"
           ],
           tags: ["Toll Infrastructure", "Road Inventory", "Traffic Analysis", "Jasa Marga"]
-        },
-        {
-          id: "p3tgai-pupr",
-          index: "06",
-          title: "P3-TGAI Irrigation Program (Ministry of PUPR)",
-          shortTitle: "PUPR P3-TGAI",
-          category: "Civil & Infra",
-          year: "2021 – 2022",
-          role: "Community Facilitator (TPM) & Validator",
-          location: "Indonesia (Kementerian PUPR)",
-          imageUrl: "",
-          palette: ["#131C1E", "#1A3238", "#06B6D4"],
-          summary: "Technical design facilitation, RAB cost validation, and construction quality assurance for tertiary irrigation networks.",
-          scope: "Validated P3A farmer groups, supervised technical drawings and cost estimates (RAB), monitored tertiary irrigation canal construction quality, and delivered compliant physical & administrative reporting.",
-          deliverables: [
-            "Site survey, technical drawing preparation & RAB cost validation",
-            "Field construction quality supervision of tertiary irrigation channels",
-            "Full physical & financial compliance reporting to Kementerian PUPR"
-          ],
-          tags: ["Water Resources", "RAB Validation", "Quality Control", "Kementerian PUPR"]
         }
       ],
 
@@ -1957,7 +1983,7 @@
     };
 
     /* ========================================================================
-       2. UTILITY HELPERS (IMAGE DRIVE RESOLVER, CLIPBOARD, TOAST, SCRAMBLE)
+       2. UTILITY HELPERS (SMART IMAGE LOADER, CLIPBOARD, TOAST, SCRAMBLE)
        ======================================================================== */
     function resolveImageUrl(url) {
       if (!url || typeof url !== 'string') return '';
@@ -1969,6 +1995,64 @@
         return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
       }
       return trimmed;
+    }
+
+    /**
+     * Membuat daftar kandidat ekstensi otomatis (.jpeg -> .jpg -> .png -> .webp)
+     * agar foto lokal GitHub tetap muncul baik di-upload sebagai .jpeg, .jpg, atau .png
+     */
+    function buildImageCandidates(rawUrl) {
+      const resolved = resolveImageUrl(rawUrl);
+      if (!resolved) return [];
+      if (/^https?:\/\//i.test(resolved) || /^data:/i.test(resolved)) {
+        return [resolved];
+      }
+      const match = resolved.match(/^(.*)\.(jpeg|jpg|png|webp)$/i);
+      if (!match) return [resolved];
+      const base = match[1];
+      const firstExt = match[2].toLowerCase();
+      const allExts = ['jpeg', 'jpg', 'png', 'webp'];
+      return [
+        `${base}.${firstExt}`,
+        ...allExts.filter(ext => ext !== firstExt).map(ext => `${base}.${ext}`)
+      ];
+    }
+
+    /**
+     * Memuat gambar dengan percobaan ekstensi otomatis & fallback bersih tanpa ikon rusak
+     */
+    function loadSmartImage(imgEl, rawUrl, fallbackEl) {
+      if (!imgEl) return;
+      const candidates = buildImageCandidates(rawUrl);
+      if (!candidates.length) {
+        imgEl.style.display = 'none';
+        return;
+      }
+
+      let attempt = 0;
+      imgEl.style.display = '';
+      imgEl.classList.remove('loaded');
+
+      imgEl.onload = () => {
+        imgEl.classList.add('loaded');
+        if (fallbackEl) fallbackEl.style.opacity = '0';
+      };
+
+      imgEl.onerror = () => {
+        attempt++;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+        } else {
+          imgEl.style.display = 'none';
+          if (fallbackEl) fallbackEl.style.opacity = '1';
+        }
+      };
+
+      imgEl.src = candidates[0];
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        imgEl.classList.add('loaded');
+        if (fallbackEl) fallbackEl.style.opacity = '0';
+      }
     }
 
     function escapeHtml(str) {
@@ -1990,10 +2074,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    /**
-     * Safe clipboard copy compatible with sandboxed Google Apps Script iframes
-     * (Uses document.execCommand('copy') as primary reliable fallback).
-     */
     function copyTextToClipboard(text, successMsg) {
       try {
         const temp = document.createElement('textarea');
@@ -2011,9 +2091,7 @@
           showToast(successMsg || 'Copied: ' + text);
           return;
         }
-      } catch (e) {
-        // Fallback below
-      }
+      } catch (e) {}
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
           .then(() => showToast(successMsg || 'Copied: ' + text))
@@ -2027,9 +2105,6 @@
       return document.documentElement.getAttribute('data-motion') !== 'off';
     }
 
-    /**
-     * Scrambling Headline / Nav Text Effect (PERSONA 27 Signature)
-     */
     const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
     function runTextScramble(el, targetText) {
       if (!el || !isMotionEnabled()) {
@@ -2067,31 +2142,6 @@
       el._scrambleRaf = requestAnimationFrame(step);
     }
 
-    /**
-     * Bind image element with safe graceful fallback to built-in placeholder
-     */
-    function bindImageWithFallback(imgEl, fallbackEl, rawUrl) {
-      const resolved = resolveImageUrl(rawUrl);
-      if (!imgEl || !resolved) return;
-
-      const showImage = () => {
-        imgEl.classList.remove('hidden');
-        if (fallbackEl) fallbackEl.classList.add('hidden');
-      };
-      const showFallback = () => {
-        imgEl.classList.add('hidden');
-        if (fallbackEl) fallbackEl.classList.remove('hidden');
-      };
-
-      imgEl.onload = showImage;
-      imgEl.onerror = showFallback;
-      imgEl.src = resolved;
-
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        showImage();
-      }
-    }
-
     /* ========================================================================
        3. HYDRATE UI & PRINT CV FROM `CV_DATA`
        ======================================================================== */
@@ -2118,18 +2168,18 @@
         document.getElementById('contact-apps-link').href = p.portfolioUrl;
       }
 
-      // FOTO 1: Opening Split-Hero ("Amri [foto1.jpg] Imaduddin")
-      bindImageWithFallback(
+      // FOTO 1: Opening Split-Hero ("Amri [foto1.jpeg] Imaduddin")
+      loadSmartImage(
         document.getElementById('hero-portrait-img'),
-        document.getElementById('hero-portrait-fallback'),
-        p.heroPhotoUrl || p.lanyardPhotoUrl
+        p.heroPhotoUrl || p.lanyardPhotoUrl,
+        document.getElementById('hero-portrait-fallback')
       );
 
-      // FOTO 2: 3D Throwable Lanyard Credential ("foto2.jpg")
-      bindImageWithFallback(
+      // FOTO 2: 3D Throwable Lanyard Credential ("foto2.jpeg")
+      loadSmartImage(
         document.getElementById('lanyard-photo'),
-        document.getElementById('lanyard-photo-fallback'),
-        p.lanyardPhotoUrl || p.heroPhotoUrl
+        p.lanyardPhotoUrl || p.heroPhotoUrl,
+        document.getElementById('lanyard-photo-fallback')
       );
 
       // Optional Hero Showcase Banner Image
@@ -2144,9 +2194,6 @@
       document.getElementById('footer-year').textContent = new Date().getFullYear();
     }
 
-    /**
-     * Render Odometer Metric Cards
-     */
     function renderMetrics() {
       const grid = document.getElementById('odometer-grid');
       grid.innerHTML = CV_DATA.metrics.map((m, idx) => {
@@ -2188,7 +2235,7 @@
     }
 
     /**
-     * Render Architectural SVG Poster Fallback for Project Cards without Photo URL
+     * Render Architectural SVG Poster Fallback for Project Cards (sits behind the photo)
      */
     function buildProjectPosterSVG(project) {
       const [c1, c2, accent] = project.palette || ['#16161B', '#25252D', '#E54D2E'];
@@ -2215,13 +2262,13 @@
     }
 
     /**
-     * Render Filter Tabs & Interactive Expanding Work Row
+     * Render Filter Tabs & Interactive Expanding Work Row (5 Projects)
      */
     let activeProjectFilter = 'All';
     let currentFilteredProjects = [...CV_DATA.projects];
 
     function renderProjectFilters() {
-      const categories = ['All', 'Facility & MEP', 'Digital Suite', 'Civil & Infra'];
+      const categories = ['All', 'Facility & MEP', 'Civil & Infra'];
       const container = document.getElementById('project-filters');
       container.innerHTML = categories.map(cat => {
         const count = cat === 'All'
@@ -2258,18 +2305,16 @@
         String(currentFilteredProjects.length).padStart(2, '0') + ' PROJECTS';
 
       container.innerHTML = currentFilteredProjects.map((proj) => {
-        const imgUrl = resolveImageUrl(proj.imageUrl);
-        const mediaMarkup = imgUrl
-          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(proj.title)}" class="work-panel-bg" onerror="this.style.display='none'" />${buildProjectPosterSVG(proj)}`
-          : buildProjectPosterSVG(proj);
-
         return `
           <article class="work-panel group" tabindex="0" role="button"
                    data-project-id="${escapeHtml(proj.id)}"
                    data-caption-title="${escapeHtml(proj.shortTitle)}"
                    data-caption-role="${escapeHtml(proj.role)}"
                    aria-label="Open Case Study: ${escapeHtml(proj.title)}">
-            ${mediaMarkup}
+            <!-- SVG Poster di lapisan bawah (fallback otomatis bila foto proyek belum di-upload) -->
+            ${buildProjectPosterSVG(proj)}
+            <!-- Foto Proyek di lapisan atas (otomatis mendeteksi .jpeg / .jpg / .png) -->
+            <img class="work-panel-photo" data-smart-src="${escapeHtml(proj.imageUrl || '')}" alt="${escapeHtml(proj.title)}" />
             <div class="work-panel-scrim"></div>
 
             <!-- Top Metadata Row -->
@@ -2277,7 +2322,7 @@
               <span class="font-mono-meta text-[11px] px-2.5 py-1 rounded-full bg-black/45 border border-white/15 backdrop-blur-sm">
                 ${escapeHtml(proj.index)}
               </span>
-              <span class="font-mono-meta text-[10px] text-white/75 truncate">
+              <span class="font-mono-meta text-[10px] text-white/80 truncate">
                 ${escapeHtml(proj.year)}
               </span>
             </div>
@@ -2291,11 +2336,11 @@
                 ${escapeHtml(proj.title)}
               </h3>
               <div class="work-panel-details mt-3 space-y-3">
-                <p class="text-xs sm:text-sm text-white/80 line-clamp-2 leading-relaxed">
+                <p class="text-xs sm:text-sm text-white/85 line-clamp-2 leading-relaxed">
                   ${escapeHtml(proj.summary)}
                 </p>
                 <div class="flex items-center justify-between pt-2 border-t border-white/15">
-                  <span class="text-xs font-medium text-white/90">${escapeHtml(proj.role)}</span>
+                  <span class="text-xs font-medium text-white/95">${escapeHtml(proj.role)}</span>
                   <span class="inline-flex items-center gap-1 text-xs font-mono-meta text-[#F26040]">
                     CASE STUDY <span class="arrow-shift">↗</span>
                   </span>
@@ -2306,6 +2351,11 @@
         `;
       }).join('');
 
+      // Aktifkan smart loader untuk setiap foto proyek
+      container.querySelectorAll('img[data-smart-src]').forEach(img => {
+        loadSmartImage(img, img.dataset.smartSrc);
+      });
+
       attachWorkRowInteractions();
     }
 
@@ -2315,7 +2365,7 @@
     function renderResume() {
       const list = document.getElementById('experience-list');
       list.innerHTML = CV_DATA.experience.map((exp, idx) => {
-        const isOpenDefault = idx < 2; // Open current Biznet roles by default
+        const isOpenDefault = idx < 2;
         return `
           <article class="exp-item py-6 sm:py-7 ${isOpenDefault ? 'open' : ''}" data-exp-id="${escapeHtml(exp.id)}">
             <button type="button" class="exp-toggle w-full text-left grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start focus:outline-none group">
@@ -2379,7 +2429,6 @@
         });
       });
 
-      // Education & Organizations
       const edu = CV_DATA.education;
       document.getElementById('edu-gpa-badge').textContent = 'GPA ' + edu.gpa;
       document.getElementById('edu-institution').textContent = edu.institution;
@@ -2398,9 +2447,6 @@
       `).join('');
     }
 
-    /**
-     * Render Skills Matrix
-     */
     function renderSkills() {
       const grid = document.getElementById('skills-grid');
       grid.innerHTML = CV_DATA.skills.map(group => `
@@ -2423,9 +2469,6 @@
       `).join('');
     }
 
-    /**
-     * Build Clean Dedicated A4 Executive Print CV (Hidden on Screen, Crisp on PDF Print)
-     */
     function buildPrintCVSheet() {
       const p = CV_DATA.profile;
       const sheet = document.getElementById('print-cv-sheet');
@@ -2439,7 +2482,7 @@
             <div style="text-align:right; font-size:8.2pt; color:#3F3F46; line-height:1.45;">
               <div>${escapeHtml(p.location)}</div>
               <div>${escapeHtml(p.email)}</div>
-              <div>linkedin.com/in/amriimaduddin · facilityeast1.github.io</div>
+              <div>linkedin.com/in/amriimaduddin · amriimaduddin.github.io/CV</div>
             </div>
           </div>
         </header>
@@ -2529,10 +2572,8 @@
 
         const rect = section.getBoundingClientRect();
         const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-        // Progress goes 0 (top of page) -> 1 (scrolled through split hero)
         const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-        // Center photo smoothly shrinks down as user scrolls down
         const photoScale = 1 - progress * 0.48;
         const photoOpacity = 1 - progress * 0.35;
         const photoRadius = Math.round(12 + progress * 16);
@@ -2540,7 +2581,6 @@
         photoFrame.style.opacity = photoOpacity.toFixed(3);
         photoFrame.style.borderRadius = `${photoRadius}px`;
 
-        // Left & Right name words draw gently inward as the center photo shrinks
         const pull = progress * (window.innerWidth < 640 ? 18 : 46);
         if (wordLeft) wordLeft.style.transform = `translate3d(${pull.toFixed(1)}px, 0, 0)`;
         if (wordRight) wordRight.style.transform = `translate3d(-${pull.toFixed(1)}px, 0, 0)`;
@@ -2599,7 +2639,6 @@
         };
       }
 
-      // Initialize card at gentle resting sway
       function resetCenter() {
         const { restX, restY } = getRestPos();
         state.x = restX;
@@ -2645,11 +2684,9 @@
         state.lastClientX = e.clientX;
         state.lastClientY = e.clientY;
 
-        // Clamp comfortably inside stage bounds
         state.x = Math.max(55, Math.min(stageRect.width - 55, px + state.grabOffsetX));
         state.y = Math.max(36, Math.min(stageRect.height - 130, py + state.grabOffsetY));
 
-        // Capture throw momentum
         state.vx = dx * 0.92;
         state.vy = dy * 0.92;
         state.vAngle = dx * 0.008;
@@ -2665,7 +2702,6 @@
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
 
-      // Subtle hover 3D tilt when not dragging
       stage.addEventListener('pointermove', (e) => {
         if (state.dragging || !isMotionEnabled()) return;
         const rect = stage.getBoundingClientRect();
@@ -2682,7 +2718,6 @@
         card.style.setProperty('--sheen-x', '0%');
       });
 
-      // Finish Pills & PVC Sleeve Switch
       document.querySelectorAll('.finish-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           const finish = btn.dataset.finish;
@@ -2703,14 +2738,12 @@
         sleeveBtn.textContent = 'PVC SLEEVE: ' + next.toUpperCase();
       });
 
-      // 60FPS Spring-Pendulum Animation Loop
       function tick() {
         const { anchorX, anchorY, restX, restY } = getRestPos();
         const motionOn = isMotionEnabled();
 
         if (!state.dragging) {
           if (motionOn) {
-            // Spring restoring force back to lanyard hanging rest point
             const k = 0.052;
             const damping = 0.90;
             const ax = (restX - state.x) * k;
@@ -2720,7 +2753,6 @@
             state.x += state.vx;
             state.y += state.vy;
 
-            // Natural rotational pendulum swing coupled to horizontal velocity
             const targetAngle = Math.max(-0.55, Math.min(0.55, (state.x - anchorX) * -0.0028 + state.vx * 0.015));
             state.vAngle = (state.vAngle + (targetAngle - state.angle) * 0.12) * 0.86;
             state.angle += state.vAngle;
@@ -2737,7 +2769,6 @@
             readout.textContent = 'STILL POSE';
           }
         } else {
-          // Gentle rotation while dragging
           const dragAngle = Math.max(-0.45, Math.min(0.45, (state.x - anchorX) * -0.0022));
           state.angle += (dragAngle - state.angle) * 0.25;
         }
@@ -2749,7 +2780,6 @@
         cardWrap.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0) rotate(${(state.angle * 57.2958).toFixed(2)}deg)`;
         card.style.transform = `rotateX(${state.tiltX.toFixed(1)}deg) rotateY(${state.tiltY.toFixed(1)}deg)`;
 
-        // Update curved woven lanyard strap Bezier path
         const claspX = state.x + Math.sin(state.angle) * -6;
         const claspY = state.y + 8;
         const ctrlX = (anchorX + claspX) / 2 + (state.vx * 2.2);
@@ -2868,16 +2898,14 @@
 
     function renderDrawerContent(proj) {
       document.getElementById('drawer-index').textContent = `CASE STUDY ${proj.index} / 0${CV_DATA.projects.length}`;
-      const imgUrl = resolveImageUrl(proj.imageUrl);
       const body = document.getElementById('drawer-body');
 
       body.innerHTML = `
         <div class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden border" style="border-color: var(--border);">
-          ${imgUrl
-            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
-            : buildProjectPosterSVG(proj)}
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+          ${buildProjectPosterSVG(proj)}
+          <img id="drawer-project-photo" class="work-panel-photo" alt="${escapeHtml(proj.title)}" />
+          <div class="absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 z-[3] flex items-center justify-between text-white">
             <span class="font-mono-meta text-[10px] px-2.5 py-1 rounded-full bg-black/50 border border-white/15">
               ${escapeHtml(proj.category)}
             </span>
@@ -2938,6 +2966,8 @@
           </div>
         ` : ''}
       `;
+
+      loadSmartImage(document.getElementById('drawer-project-photo'), proj.imageUrl);
     }
 
     /* ========================================================================
@@ -3143,7 +3173,7 @@
         showToast(next === 'dark' ? 'Dark studio mode enabled' : 'Editorial light mode enabled');
       });
 
-      // 3. Motion Toggle (Respects OS prefers-reduced-motion + manual override)
+      // 3. Motion Toggle
       const motionOnIcon = document.getElementById('icon-motion-on');
       const motionOffIcon = document.getElementById('icon-motion-off');
 
@@ -3176,7 +3206,7 @@
         showToast(next === 'on' ? 'Kinetic motion enabled' : 'Reduced motion mode enabled');
       });
 
-      // 4. Mobile Navigation Menu (Auto-closes after tap)
+      // 4. Mobile Navigation Menu
       const mobileMenuBtn = document.getElementById('btn-mobile-menu');
       const mobileMenu = document.getElementById('mobile-menu');
       if (mobileMenuBtn && mobileMenu) {
@@ -3347,7 +3377,6 @@
               })
               .submitContactMessage(payload);
           } else {
-            // Standalone / Preview Mode: launch pre-filled mailto client smoothly
             const mailtoUrl =
               'mailto:' + encodeURIComponent(CV_DATA.profile.email) +
               '?subject=' + encodeURIComponent('[Portfolio] ' + subject + ' — ' + name) +
