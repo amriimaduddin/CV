@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amri Imaduddin — Facility Management Manager · Civil Engineer · Project Manager</title>
+  <meta name="description" content="Executive Portfolio & Interactive CV of Muhammad Amri Imaduddin Al Maghribi — Facility Management Manager East 1 (Central Java & DIY) at Biznet, Civil Engineer, and Operational Automation Builder." />
+
+  <!-- Google Fonts: Inter (Variable), Instrument Serif (Editorial Italic), JetBrains Mono (Technical Tabular) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SURFACE HIERARCHY (PERSONA 27 1:1 SPECIFICATION)
+       ========================================================================== */
+    :root {
+      --bg: #F6F5F2;
+      --surface-1: #FFFFFF;
+      --surface-2: #ECEAE4;
+      --border: rgba(17, 17, 19, 0.10);
+      --border-strong: rgba(17, 17, 19, 0.22);
+      --text-primary: #111113;
+      --text-secondary: #4E4E55;
+      --text-muted: #7E7E87;
+      --accent: #E54D2E;
+      --accent-soft: rgba(229, 77, 46, 0.12);
+      --glass-bg: rgba(246, 245, 242, 0.78);
+      --shadow-card: 0 24px 60px -24px rgba(17, 17, 19, 0.14);
+      --shadow-badge: 0 28px 60px -14px rgba(0, 0, 0, 0.35);
+      --ease-framer: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B0B0C;
+      --surface-1: #131316;
+      --surface-2: #1C1C21;
+      --border: rgba(246, 245, 242, 0.11);
+      --border-strong: rgba(246, 245, 242, 0.24);
+      --text-primary: #F5F4F0;
+      --text-secondary: #A5A5AF;
+      --text-muted: #6F6F79;
+      --accent: #F26040;
+      --accent-soft: rgba(242, 96, 64, 0.14);
+      --glass-bg: rgba(11, 11, 12, 0.78);
+      --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+      --shadow-badge: 0 32px 70px -16px rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-framer), color 0.45s var(--ease-framer);
+    }
+
+    /* ==========================================================================
+       2. LAYOUT GRID, TYPOGRAPHY & MICRO-UI PRIMITIVES
+       ========================================================================== */
+    .container-p27 {
+      width: 100%;
+      max-width: 1320px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .section-p27 {
+      padding-block: clamp(4.25rem, 8.5vw, 8rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .display-hero {
+      font-size: clamp(2.4rem, 5.4vw, 4.85rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .section-heading {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono-meta {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. STICKY HEADER, NAVIGATION, BUTTONS & STATUS PULSE
+       ========================================================================== */
+    .p27-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 68px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.4s var(--ease-framer), border-color 0.4s var(--ease-framer);
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .p27-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1;
+      background: var(--surface-1);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition:
+        transform 0.35s var(--ease-framer),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease;
+    }
+
+    .p27-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .p27-btn-primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .p27-btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .p27-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-1);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-framer);
+    }
+
+    .p27-icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .arrow-shift {
+      display: inline-block;
+      transition: transform 0.3s var(--ease-framer);
+    }
+
+    a:hover .arrow-shift,
+    button:hover .arrow-shift,
+    .work-panel:hover .arrow-shift {
+      transform: translate(2px, -2px);
+    }
+
+    .status-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 1.5px solid #10B981;
+      animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       4. SIGNATURE COMPONENT A: SPLIT-NAME SCROLL-SHRINKING PORTRAIT HERO
+       Replicates the iconic PERSONA 27 opening stage ("Amri [PHOTO] Imaduddin")
+       where the center portrait smoothly shrinks as the user scrolls down.
+       ========================================================================== */
+    .split-hero-section {
+      position: relative;
+      min-height: 118vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .split-hero-sticky {
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: clamp(1.5rem, 4vh, 3rem);
+      overflow: hidden;
+    }
+
+    .split-hero-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.85rem, 3vw, 2.75rem);
+      width: 100%;
+    }
+
+    .split-hero-word {
+      font-size: clamp(2.35rem, 7.6vw, 6.85rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: var(--text-primary);
+      will-change: transform, opacity;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .split-hero-photo-frame {
+      position: relative;
+      width: clamp(150px, 24vw, 315px);
+      aspect-ratio: 1 / 1.04;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1B1B1F;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.65);
+      transform-origin: center center;
+      will-change: transform, opacity, border-radius;
+    }
+
+    .split-hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.6s var(--ease-framer), transform 0.6s var(--ease-framer);
+    }
+
+    .split-hero-photo-frame:hover img {
+      filter: grayscale(20%) contrast(1.03);
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 639px) {
+      .split-hero-section {
+        min-height: 104vh;
+      }
+      .split-hero-stage {
+        gap: 0.65rem;
+      }
+      .split-hero-word {
+        font-size: clamp(1.85rem, 8.2vw, 2.75rem);
+      }
+      .split-hero-photo-frame {
+        width: clamp(118px, 31vw, 156px);
+      }
+    }
+
+    /* ==========================================================================
+       5. SIGNATURE COMPONENT B: 3D THROWABLE LANYARD CREDENTIAL
+       ========================================================================== */
+    .lanyard-stage {
+      position: relative;
+      width: 100%;
+      min-height: 470px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 58%),
+        var(--surface-1);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .lanyard-strap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lanyard-card-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 248px;
+      z-index: 5;
+      perspective: 1000px;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .lanyard-card-wrap.dragging {
+      cursor: grabbing;
+    }
+
+    .lanyard-card {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      background: #141417;
+      color: #F6F5F2;
+      padding: 16px;
+      box-shadow: var(--shadow-badge);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      overflow: hidden;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Finish Modes (Gloss, Linen, Matte) — Direct replication of PERSONA 27 properties */
+    .lanyard-card[data-finish="gloss"]::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.24) 47%,
+        rgba(255, 255, 255, 0.05) 54%,
+        transparent 64%
+      );
+      transform: translateX(var(--sheen-x, 0%)) rotate(8deg);
+      pointer-events: none;
+      transition: transform 0.08s linear;
+    }
+
+    .lanyard-card[data-finish="linen"] {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
+      background-color: #19191D;
+    }
+
+    .lanyard-card[data-finish="matte"] {
+      background: #F4F2EC;
+      color: #121215;
+      border-color: rgba(17, 17, 19, 0.15);
+    }
+
+    .lanyard-card[data-finish="matte"] .badge-muted {
+      color: #63636D;
+    }
+
+    .lanyard-card[data-finish="matte"] .badge-divider {
+      border-color: rgba(17, 17, 19, 0.12);
+    }
+
+    /* Optional PVC Sleeve */
+    .lanyard-card-wrap[data-sleeve="on"] .lanyard-card {
+      box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.22),
+        0 0 0 6px rgba(17, 17, 19, 0.14),
+        var(--shadow-badge);
+    }
+
+    .lanyard-slot {
+      width: 44px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--bg);
+      border: 1px solid rgba(128, 128, 138, 0.35);
+      margin: 0 auto 12px auto;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       6. SIGNATURE COMPONENT C: SCROLL-EXPANDING HERO SHOWCASE WINDOW
+       ========================================================================== */
+    .hero-expand-wrapper {
+      padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .hero-expand-frame {
+      width: 100%;
+      max-width: 100%;
+      margin-inline: auto;
+      border-radius: var(--expand-radius, 28px);
+      transform: scale(var(--expand-scale, 0.92));
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      box-shadow: var(--shadow-card);
+      will-change: transform, border-radius;
+      transform-origin: center center;
+    }
+
+    /* ==========================================================================
+       6. SIGNATURE COMPONENT C: EXPANDING WORK ROW + CURSOR-FOLLOWING CAPTION
+       ========================================================================== */
+    .work-row-desktop {
+      display: flex;
+      gap: 12px;
+      height: 490px;
+      width: 100%;
+    }
+
+    .work-panel {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      cursor: pointer;
+      transition:
+        flex-grow 0.65s var(--ease-spring),
+        border-color 0.35s ease,
+        transform 0.45s var(--ease-framer);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-row-desktop:hover .work-panel {
+      flex-grow: 0.72;
+    }
+
+    .work-row-desktop .work-panel:hover,
+    .work-row-desktop .work-panel:focus-visible {
+      flex-grow: 3.1;
+      border-color: var(--border-strong);
+    }
+
+    .work-panel-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-framer), filter 0.5s ease;
+    }
+
+    .work-panel:hover .work-panel-bg {
+      transform: scale(1.045);
+    }
+
+    .work-panel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 11, 13, 0.28) 0%,
+        rgba(11, 11, 13, 0.15) 38%,
+        rgba(11, 11, 13, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    .work-panel-details {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s var(--ease-framer), transform 0.45s var(--ease-framer);
+    }
+
+    .work-panel:hover .work-panel-details,
+    .work-panel:focus-visible .work-panel-details {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cursor-following floating caption pill (Desktop) */
+    .cursor-caption {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 80;
+      pointer-events: none;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background: rgba(17, 17, 19, 0.92);
+      color: #F6F5F2;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) scale(0.9);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-framer);
+      white-space: nowrap;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .cursor-caption.visible {
+      opacity: 1;
+    }
+
+    /* Mobile / Tablet Swipe Carousel Fallback */
+    @media (max-width: 1023px) {
+      .work-row-desktop {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        height: 430px;
+        gap: 14px;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+      }
+
+      .work-row-desktop::-webkit-scrollbar {
+        display: none;
+      }
+
+      .work-row-desktop:hover .work-panel,
+      .work-row-desktop .work-panel,
+      .work-row-desktop .work-panel:hover {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+      }
+
+      .work-panel .work-panel-details {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cursor-caption {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. SIGNATURE COMPONENT D: KINETIC 3D WORD WHEEL (DRAGGABLE CYLINDER)
+       ========================================================================== */
+    .wheel-stage {
+      position: relative;
+      height: clamp(290px, 42vw, 390px);
+      perspective: 1100px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-x;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    }
+
+    .wheel-stage.dragging {
+      cursor: grabbing;
+    }
+
+    .wheel-cylinder {
+      position: relative;
+      width: 100%;
+      height: 64px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .wheel-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      font-size: clamp(1.45rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. SIGNATURE COMPONENT E: ODOMETER COUNTERS & SELF-WRITING SIGNATURE
+       ========================================================================== */
+    .odometer-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      overflow: hidden;
+      line-height: 1;
+      height: 1.05em;
+    }
+
+    .odometer-digit-col {
+      display: inline-flex;
+      flex-direction: column;
+      transition: transform 1.25s var(--ease-framer);
+      will-change: transform;
+    }
+
+    .odometer-digit-col span {
+      height: 1.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .signature-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.32, 0.04, 0.18, 1);
+    }
+
+    .signature-path.drawn {
+      stroke-dashoffset: 0;
+    }
+
+    /* ==========================================================================
+       9. SCROLL REVEAL, ACCORDIONS, DRAWER & TOAST
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-framer), transform 0.75s var(--ease-framer);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .exp-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-framer);
+    }
+
+    .exp-item.open .exp-content {
+      grid-template-rows: 1fr;
+    }
+
+    .exp-inner {
+      overflow: hidden;
+    }
+
+    .exp-chevron {
+      transition: transform 0.35s var(--ease-framer);
+    }
+
+    .exp-item.open .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Slide-Over Project Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 10, 12, 0.56);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-framer);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(680px, 100vw);
+      z-index: 95;
+      background: var(--surface-1);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-framer);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -24px 0 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Toast Notification */
+    .p27-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      z-index: 100;
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 0.72rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      transition: transform 0.4s var(--ease-framer), opacity 0.3s ease;
+    }
+
+    .p27-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Reduce Motion Support (OS preference + manual toggle) */
+    html[data-motion="off"] *,
+    html[data-motion="off"] *::before,
+    html[data-motion="off"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html[data-motion="off"] .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    html[data-motion="off"] .signature-path {
+      stroke-dashoffset: 0 !important;
+    }
+
+    html[data-motion="off"] .hero-expand-frame {
+      transform: scale(1) !important;
+      border-radius: 20px !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot::after {
+        animation: none;
+      }
+    }
+
+    /* ==========================================================================
+       10. DEDICATED A4 EXECUTIVE PRINT CV STYLESHEET (@media print)
+       ========================================================================== */
+    #print-cv-sheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 13mm 14mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #111113 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        font-size: 9.4pt !important;
+        line-height: 1.42 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body::before,
+      #interactive-app,
+      .drawer-backdrop,
+      .drawer-panel,
+      .cursor-caption,
+      .p27-toast {
+        display: none !important;
+      }
+
+      #print-cv-sheet {
+        display: block !important;
+        width: 100%;
+        color: #111113;
+      }
+
+      .print-section {
+        margin-top: 12pt;
+        page-break-inside: avoid;
+      }
+
+      .print-section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.5pt;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #E54D2E;
+        border-bottom: 1pt solid #D4D4D8;
+        padding-bottom: 3pt;
+        margin-bottom: 7pt;
+      }
+
+      .print-entry {
+        margin-bottom: 8pt;
+        page-break-inside: avoid;
+      }
+
+      .print-bullets {
+        margin: 3pt 0 0 13pt;
+        padding: 0;
+        list-style-type: disc;
+      }
+
+      .print-bullets li {
+        margin-bottom: 2.2pt;
+        color: #27272A;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       INTERACTIVE WEB APPLICATION (PERSONA 27 1:1 ARCHITECTURE)
+       ======================================================================== -->
+  <div id="interactive-app">
+
+    <!-- STICKY EDITORIAL HEADER -->
+    <header class="p27-header">
+      <div class="container-p27 h-full flex items-center justify-between gap-4">
+        <!-- Brand Monogram & Live Semarang Time -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-mono-meta text-xs font-semibold border transition-colors"
+               style="background: var(--text-primary); color: var(--bg); border-color: var(--text-primary);">
+            AI
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold tracking-tight" id="nav-brand-name">Amri Imaduddin</div>
+            <div class="font-mono-meta text-[10px] flex items-center gap-1.5" style="color: var(--text-muted);">
+              <span>SMG, ID</span>
+              <span>·</span>
+              <span id="live-clock" class="tabular-nums">--:-- WIB</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link scramble-trigger" data-text="Overview">Overview</a>
+          <a href="#work" class="nav-link scramble-trigger" data-text="Work">Work</a>
+          <a href="#resume" class="nav-link scramble-trigger" data-text="Résumé">Résumé</a>
+          <a href="#skills" class="nav-link scramble-trigger" data-text="Capabilities">Capabilities</a>
+          <a href="#contact" class="nav-link scramble-trigger" data-text="Contact">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Motion Toggle, Theme Switch, Print PDF, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Motion Toggle -->
+          <button id="btn-motion-toggle" type="button" class="p27-icon-btn" title="Toggle Motion / Reduce Motion" aria-label="Toggle Motion">
+            <svg id="icon-motion-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+            <svg id="icon-motion-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+            </svg>
+          </button>
+
+          <!-- Light/Dark Switch -->
+          <button id="btn-theme-toggle" type="button" class="p27-icon-btn" title="Switch Light / Dark Mode" aria-label="Switch Theme">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <!-- Download / Print CV Button (Desktop) -->
+          <button id="btn-print-cv-header" type="button" class="p27-btn p27-btn-primary hidden sm:inline-flex">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5z" />
+            </svg>
+            <span>PDF CV</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="btn-mobile-menu" type="button" class="p27-icon-btn md:hidden" aria-label="Open Navigation Menu" aria-expanded="false">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu (Auto-closes after tap) -->
+      <div id="mobile-menu" class="hidden md:hidden border-b px-5 py-5"
+           style="background: var(--surface-1); border-color: var(--border);">
+        <div class="flex flex-col gap-3">
+          <a href="#about" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">01 · Overview</a>
+          <a href="#work" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">02 · Selected Work</a>
+          <a href="#resume" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">03 · Résumé & Experience</a>
+          <a href="#skills" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">04 · Capabilities & Tools</a>
+          <a href="#contact" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">05 · Contact</a>
+          <div class="pt-3 mt-2 border-t flex flex-wrap gap-2" style="border-color: var(--border);">
+            <button type="button" class="p27-btn p27-btn-primary w-full justify-center" onclick="triggerPrintCV()">
+              Download / Print A4 CV (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SECTION 1A: PERSONA 27 SPLIT-NAME SCROLL-SHRINKING PORTRAIT HERO
+         ("Amri [PHOTO] Imaduddin" — photo shrinks automatically on scroll down)
+         ====================================================================== -->
+    <main id="top">
+      <section id="split-hero-section" class="split-hero-section" aria-label="Amri Imaduddin Hero">
+        <div class="split-hero-sticky">
+          <div class="container-p27 flex items-center justify-between">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border"
+                 style="background: var(--surface-1); border-color: var(--border);">
+              <span class="status-dot"></span>
+              <span class="font-mono-meta text-[10px] sm:text-[11px]" style="color: var(--text-secondary);" id="hero-status-badge">
+                Facility Management Manager at Biznet (Central Java &amp; DIY)
+              </span>
+            </div>
+            <span class="hidden sm:inline font-mono-meta text-[11px]" style="color: var(--text-muted);">
+              SEMARANG · INDONESIA
+            </span>
+          </div>
+
+          <!-- Center Split Typography + Scroll-Shrinking Portrait -->
+          <div class="container-p27 split-hero-stage">
+            <span id="split-word-left" class="split-hero-word">Amri</span>
+
+            <div id="split-hero-photo-frame" class="split-hero-photo-frame">
+              <img id="hero-portrait-img" src="" alt="Amri Imaduddin Portrait" class="hidden" />
+              <!-- High-Contrast Monochrome Studio Portrait Placeholder (auto-hidden when photoUrl is set) -->
+              <div id="hero-portrait-fallback" class="w-full h-full relative flex flex-col justify-between p-4 sm:p-5 select-none"
+                   style="background: radial-gradient(circle at 50% 34%, #34343B 0%, #18181C 62%, #0E0E11 100%); color: #F5F4F0;">
+                <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 300 312" fill="none">
+                  <path d="M0 52H300M0 104H300M0 156H300M0 208H300M0 260H300M50 0V312M100 0V312M150 0V312M200 0V312M250 0V312" stroke="white" stroke-width="0.6" />
+                </svg>
+                <div class="relative z-10 flex items-center justify-between font-mono-meta text-[9px] text-white/55">
+                  <span>PORTRAIT · 01</span>
+                  <span>ID-SMG</span>
+                </div>
+                <div class="relative z-10 my-auto flex flex-col items-center justify-center">
+                  <svg class="w-24 h-24 sm:w-32 sm:h-32 text-white/85" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="42" r="21" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M22 106C25 83 40 72 60 72C80 72 95 83 98 106" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                  <span class="font-mono-meta text-[9px] tracking-widest text-white/50 mt-1">AMRI IMADUDDIN</span>
+                </div>
+                <div class="relative z-10 flex items-center justify-between font-mono-meta text-[9px] text-white/50">
+                  <span>CIVIL ENG.</span>
+                  <span>EAST 1</span>
+                </div>
+              </div>
+            </div>
+
+            <span id="split-word-right" class="split-hero-word">Imaduddin</span>
+          </div>
+
+          <!-- Bottom Hero Micro-Bar -->
+          <div class="container-p27 flex flex-wrap items-center justify-between gap-4">
+            <div class="font-mono-meta text-[10px] sm:text-[11px]" style="color: var(--text-muted);">
+              FACILITY MANAGEMENT · CIVIL ENGINEERING · OPERATIONAL AUTOMATION
+            </div>
+            <a href="#executive-intro" class="font-mono-meta text-[10px] sm:text-[11px] inline-flex items-center gap-2 hover:underline" style="color: var(--text-primary);">
+              <span>SCROLL TO EXPLORE</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 1B: EXECUTIVE STATEMENT + 3D THROWABLE LANYARD CREDENTIAL
+           ==================================================================== -->
+      <section id="executive-intro" class="section-p27 pt-12 pb-10 md:pt-16 md:pb-14">
+        <div class="container-p27">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+            <!-- Left 7 Columns: Editorial Typography & Executive Actions -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-8">
+              <div>
+                <div class="font-mono-meta text-[11px] mb-5 reveal" style="color: var(--accent);">
+                  EXECUTIVE MANDATE · CENTRAL JAVA &amp; YOGYAKARTA
+                </div>
+
+                <!-- Cursor-Reactive Editorial Display Headline -->
+                <h1 id="hero-reactive-title" class="display-hero font-medium tracking-tight reveal">
+                  Engineering <span class="font-serif-editorial" style="color: var(--accent);">resilient</span> facilities &amp; digital operations at scale.
+                </h1>
+
+                <!-- Full Name & Role Metadata -->
+                <p class="mt-6 text-base md:text-lg max-w-2xl leading-relaxed reveal" style="color: var(--text-secondary);" id="hero-subheadline">
+                  <strong style="color: var(--text-primary); font-weight: 600;">Muhammad Amri Imaduddin Al Maghribi</strong> — Facility Management Manager Area East 1 at PT. Supra Primatama Nusantara (Biznet), Civil Engineer, and Operational Automation Builder based in Semarang, Indonesia.
+                </p>
+              </div>
+
+              <!-- Action Row + Quick Metadata Strip (Direct Email & LinkedIn — No Phone) -->
+              <div class="space-y-7 reveal">
+                <div class="flex flex-wrap items-center gap-3">
+                  <a id="hero-mailto-link" href="mailto:amriimaduddin@gmail.com" class="p27-btn p27-btn-primary">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    <span>Email Me</span>
+                  </a>
+
+                  <button type="button" id="btn-copy-email-hero" class="p27-btn">
+                    <span>Copy Email</span>
+                  </button>
+
+                  <a id="hero-linkedin-link" href="https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id" target="_blank" rel="noopener noreferrer" class="p27-btn">
+                    <span>LinkedIn</span>
+                    <span class="arrow-shift">↗</span>
+                  </a>
+
+                  <button type="button" onclick="triggerPrintCV()" class="p27-btn">
+                    <span>PDF CV</span>
+                    <span class="arrow-shift">↓</span>
+                  </button>
+                </div>
+
+                <!-- Micro Meta Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t" style="border-color: var(--border);">
+                  <div>
+                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">COVERAGE AREA</div>
+                    <div class="text-sm font-medium mt-1">RO 07 · 08 · 20 · 21</div>
+                  </div>
+                  <div>
+                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">CORE DISCIPLINE</div>
+                    <div class="text-sm font-medium mt-1">Civil · MEP · Ops Tech</div>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">PORTFOLIO SUITE</div>
+                    <a id="hero-suite-link" href="https://facilityeast1.github.io" target="_blank" rel="noopener noreferrer"
+                       class="text-sm font-medium mt-1 inline-flex items-center gap-1 hover:underline" style="color: var(--accent);">
+                      <span>facilityeast1.github.io</span>
+                      <span class="arrow-shift">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: 3D Throwable Lanyard Credential Stage (PERSONA 27 Signature) -->
+            <div class="lg:col-span-5 flex flex-col gap-3 reveal">
+              <div id="lanyard-stage" class="lanyard-stage">
+                <!-- Anchor Hardware Mount -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-3 rounded-b-xl z-10"
+                     style="background: var(--text-primary); opacity: 0.85;"></div>
+
+                <!-- Dynamic SVG Woven Lanyard Strap -->
+                <svg id="lanyard-svg" class="lanyard-strap-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1E1E22" />
+                      <stop offset="50%" stop-color="#34343B" />
+                      <stop offset="100%" stop-color="#1A1A1E" />
+                    </linearGradient>
+                  </defs>
+                  <path id="strap-path-back" fill="none" stroke="rgba(229,77,46,0.65)" stroke-width="15" stroke-linecap="round" />
+                  <path id="strap-path-front" fill="none" stroke="url(#strapGrad)" stroke-width="13" stroke-linecap="round" />
+                  <path id="strap-stitch" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="4 5" />
+                  <circle id="strap-clasp" r="7" fill="#D4D4D8" stroke="#52525B" stroke-width="2" />
+                </svg>
+
+                <!-- Physics-Controlled 3D Credential Card -->
+                <div id="lanyard-card-wrap" class="lanyard-card-wrap" data-sleeve="on">
+                  <div id="lanyard-card" class="lanyard-card" data-finish="gloss">
+                    <!-- Die-cut Lanyard Slot -->
+                    <div class="lanyard-slot"></div>
+
+                    <!-- Top Credential Bar -->
+                    <div class="flex items-center justify-between text-[10px] font-mono-meta mb-3 badge-muted" style="color: rgba(246,245,242,0.65);">
+                      <span>EAST 1 · ACCESS</span>
+                      <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold" style="background: var(--accent); color: #FFF;">MANAGER</span>
+                    </div>
+
+                    <!-- Profile Photo Frame (1:1 / 4:5 Editorial Portrait) -->
+                    <div class="relative w-full aspect-[4/4.2] rounded-xl overflow-hidden mb-3.5 border"
+                         style="border-color: rgba(255,255,255,0.12); background: #222228;">
+                      <img id="lanyard-photo" src="" alt="Muhammad Amri Imaduddin Al Maghribi" class="w-full h-full object-cover hidden" />
+                      <!-- Built-in Architectural Portrait Fallback when photoUrl is empty -->
+                      <div id="lanyard-photo-fallback" class="w-full h-full flex flex-col items-center justify-between p-4 relative"
+                           style="background: linear-gradient(145deg, #1E1F26 0%, #121216 55%, #2A1916 100%);">
+                        <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 240 240" fill="none">
+                          <path d="M0 40H240M0 80H240M0 120H240M0 160H240M0 200H240M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240" stroke="white" stroke-width="0.6" />
+                          <circle cx="120" cy="115" r="68" stroke="#E54D2E" stroke-width="1" stroke-dasharray="4 4" />
+                        </svg>
+                        <div class="w-full flex justify-between items-center z-10 text-[9px] font-mono-meta text-white/50">
+                          <span>SNI · MEP</span>
+                          <span>ID-27</span>
+                        </div>
+                        <div class="z-10 text-center">
+                          <div class="w-20 h-20 mx-auto rounded-full border border-white/25 flex items-center justify-center bg-white/5 backdrop-blur-sm">
+                            <span class="font-serif-editorial text-4xl text-white">AI</span>
+                          </div>
+                          <div class="mt-2 font-mono-meta text-[9px] text-white/60">FACILITY LEAD · BIZNET</div>
+                        </div>
+                        <div class="w-full flex justify-between text-[9px] font-mono-meta text-white/45 z-10">
+                          <span>SEMARANG</span>
+                          <span>-6.99° S</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Credential Holder Details -->
+                    <div>
+                      <div class="text-base font-semibold tracking-tight leading-snug" id="badge-name">Amri Imaduddin</div>
+                      <div class="text-[11px] mt-0.5 badge-muted" style="color: rgba(246,245,242,0.72);" id="badge-role">
+                        Facility Management Manager
+                      </div>
+                    </div>
+
+                    <!-- Credential Footer Barcode -->
+                    <div class="mt-3.5 pt-3 border-t flex items-center justify-between badge-divider" style="border-color: rgba(255,255,255,0.12);">
+                      <div class="font-mono-meta text-[9px] leading-tight badge-muted" style="color: rgba(246,245,242,0.58);">
+                        <div>BIZNET · EAST 1</div>
+                        <div>JATENG &amp; DIY</div>
+                      </div>
+                      <!-- Minimalist Vector Barcode -->
+                      <svg class="h-5 w-16 opacity-75" viewBox="0 0 80 20" fill="currentColor" aria-hidden="true">
+                        <rect x="0" y="0" width="3" height="20" /><rect x="5" y="0" width="1.5" height="20" />
+                        <rect x="9" y="0" width="4" height="20" /><rect x="15" y="0" width="2" height="20" />
+                        <rect x="20" y="0" width="1.5" height="20" /><rect x="24" y="0" width="3.5" height="20" />
+                        <rect x="30" y="0" width="2" height="20" /><rect x="35" y="0" width="4.5" height="20" />
+                        <rect x="42" y="0" width="1.5" height="20" /><rect x="46" y="0" width="3" height="20" />
+                        <rect x="52" y="0" width="2" height="20" /><rect x="57" y="0" width="4" height="20" />
+                        <rect x="64" y="0" width="1.5" height="20" /><rect x="68" y="0" width="3" height="20" />
+                        <rect x="74" y="0" width="2" height="20" /><rect x="78" y="0" width="2" height="20" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Micro Interaction Hint -->
+                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
+                  <span class="font-mono-meta text-[10px] px-2.5 py-1 rounded-full border"
+                        style="background: var(--glass-bg); border-color: var(--border); color: var(--text-muted);">
+                    GRAB &amp; THROW CREDENTIAL
+                  </span>
+                  <span class="font-mono-meta text-[10px]" style="color: var(--text-muted);" id="badge-physics-readout">
+                    3D PHYSICS
+                  </span>
+                </div>
+              </div>
+
+              <!-- PERSONA 27 Lanyard Finish & PVC Sleeve Properties Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono-meta text-[10px] mr-1" style="color: var(--text-muted);">FINISH:</span>
+                  <button type="button" class="finish-pill px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors" data-finish="gloss"
+                          style="background: var(--text-primary); color: var(--bg); border-color: var(--text-primary);">Gloss</button>
+                  <button type="button" class="finish-pill px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors" data-finish="linen"
+                          style="background: var(--surface-1); color: var(--text-secondary); border-color: var(--border);">Linen</button>
+                  <button type="button" class="finish-pill px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors" data-finish="matte"
+                          style="background: var(--surface-1); color: var(--text-secondary); border-color: var(--border);">Matte</button>
+                </div>
+                <button type="button" id="btn-toggle-sleeve" class="px-2.5 py-1 rounded-full text-[11px] font-mono-meta border transition-colors"
+                        style="background: var(--surface-1); color: var(--text-secondary); border-color: var(--border);">
+                  PVC SLEEVE: ON
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2: SCROLL-EXPANDING HERO SHOWCASE WINDOW
+           Opens smoothly from framed editorial window to full-bleed on scroll
+           ==================================================================== -->
+      <section class="hero-expand-wrapper" aria-label="Featured Operational Overview">
+        <div class="container-p27" id="hero-expand-trigger">
+          <div id="hero-expand-frame" class="hero-expand-frame">
+            <div class="relative min-h-[340px] sm:min-h-[430px] lg:min-h-[510px] flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden"
+                 style="background: linear-gradient(135deg, #121318 0%, #191B22 48%, #211715 100%); color: #F5F4F0;">
+              <!-- Optional Custom Hero Banner Image (controlled via CV_DATA.profile.heroBannerUrl) -->
+              <img id="hero-banner-img" src="" alt="Infrastructure & Facility Operations Showcase"
+                   class="absolute inset-0 w-full h-full object-cover opacity-35 hidden" />
+
+              <!-- Crisp Architectural Blueprint SVG Backdrop -->
+              <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" fill="none">
+                <g stroke="rgba(255,255,255,0.22)" stroke-width="0.8">
+                  <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200" />
+                  <path d="M150 0V540M300 0V540M450 0V540M600 0V540M750 0V540M900 0V540M1050 0V540" />
+                </g>
+                <circle cx="930" cy="240" r="190" stroke="#E54D2E" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.7" />
+                <circle cx="930" cy="240" r="115" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+                <path d="M740 240H1120M930 50V430" stroke="rgba(255,255,255,0.25)" stroke-width="0.9" />
+                <rect x="150" y="90" width="300" height="180" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+                <path d="M150 90L450 270M450 90L150 270" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+              </svg>
+
+              <!-- Top Row -->
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+                <div class="font-mono-meta text-[11px] px-3 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-md">
+                  OPERATIONAL COMMAND · AREA EAST 1
+                </div>
+                <div class="font-mono-meta text-[11px] text-white/65">
+                  CENTRAL JAVA &amp; YOGYAKARTA · MULTI-BRANCH INFRASTRUCTURE
+                </div>
+              </div>
+
+              <!-- Bottom Statement Inside Showcase -->
+              <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-16">
+                <div class="lg:col-span-8">
+                  <p class="font-mono-meta text-[11px] mb-2" style="color: #F26040;">CIVIL RIGOR × DIGITAL AUTOMATION</p>
+                  <h2 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-medium tracking-tight leading-[1.12] text-white">
+                    From high-rise structural inspection &amp; national toll corridors to <span class="font-serif-editorial text-[#F26040]">zero-downtime</span> multi-branch MEP operations.
+                  </h2>
+                </div>
+                <div class="lg:col-span-4 lg:text-right">
+                  <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111113] text-sm font-medium hover:bg-[#E54D2E] hover:text-white transition-colors">
+                    <span>Explore 6 Case Studies</span>
+                    <span class="arrow-shift">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3: EXECUTIVE SUMMARY, ODOMETER METRICS & SELF-WRITING SIGNATURE
+           ==================================================================== -->
+      <section id="about" class="section-p27">
+        <div class="container-p27">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Left Index Column -->
+            <div class="lg:col-span-4 flex flex-col justify-between gap-8 reveal">
+              <div>
+                <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">01 / EXECUTIVE PROFILE</div>
+                <h2 class="section-heading font-medium scramble-on-view" data-text="About & Mandate">About &amp; Mandate</h2>
+              </div>
+
+              <!-- Self-Writing Animated SVG Signature (PERSONA 27 Signature Detail) -->
+              <div class="pt-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono-meta text-[10px]" style="color: var(--text-muted);">VERIFIED SIGNATURE</span>
+                  <button type="button" id="btn-replay-signature" class="font-mono-meta text-[10px] hover:underline" style="color: var(--accent);">
+                    REPLAY ↻
+                  </button>
+                </div>
+                <div class="p-4 rounded-2xl border" style="background: var(--surface-1); border-color: var(--border);">
+                  <svg viewBox="0 0 360 88" class="w-full max-w-[280px] h-16" fill="none" aria-label="Amri Imaduddin Signature">
+                    <path id="signature-stroke-1" class="signature-path"
+                          d="M16 68 C 28 24, 44 12, 50 14 C 54 16, 46 66, 56 66 C 64 66, 68 38, 76 42 C 82 45, 78 64, 86 64 C 94 64, 98 40, 108 42 C 116 44, 112 63, 122 62 C 132 61, 138 40, 146 42 C 154 44, 152 62, 162 60 C 170 58, 174 44, 178 44 C 182 44, 180 61, 188 60"
+                          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path id="signature-stroke-2" class="signature-path"
+                          d="M28 50 C 42 46, 58 44, 68 45 M 204 26 C 202 44, 198 62, 200 66 M 214 58 C 222 40, 232 42, 234 56 C 236 44, 248 40, 252 56 C 258 42, 270 42, 274 58 C 282 46, 294 24, 298 20 C 296 38, 292 60, 302 60 C 312 60, 324 44, 338 56"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path id="signature-stroke-3" class="signature-path"
+                          d="M18 78 C 110 71, 225 69, 344 74"
+                          stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                  <div class="font-mono-meta text-[10px] mt-1" style="color: var(--text-muted);">
+                    MUHAMMAD AMRI IMADUDDIN AL MAGHRIBI, S.T.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Narrative + Odometer Counter Grid -->
+            <div class="lg:col-span-8 flex flex-col justify-between gap-10">
+              <div class="space-y-5 reveal">
+                <p id="about-summary-primary" class="text-lg sm:text-xl md:text-[1.32rem] leading-[1.6] font-normal tracking-tight" style="color: var(--text-primary);">
+                  <!-- Injected from CV_DATA -->
+                </p>
+                <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+                  Bridging classical civil engineering discipline (<span class="font-mono-meta text-xs">SNI 2847:2019 · SNI 1726:2019</span>) with modern facility leadership and custom Google Apps Script / web application ecosystems—transforming reactive branch maintenance into structured, measurable, and audit-ready engineering operations.
+                </p>
+              </div>
+
+              <!-- 4 Odometer Counter Cards -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 reveal" id="odometer-grid">
+                <!-- Dynamically rendered from CV_DATA.metrics -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 4: SELECTED WORK — INTERACTIVE EXPANDING ROW (7 CASE STUDIES)
+           ==================================================================== -->
+      <section id="work" class="section-p27">
+        <div class="container-p27">
+          <!-- Header & Filter Tabs -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div>
+              <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">02 / FEATURED PROJECTS</div>
+              <h2 class="section-heading font-medium scramble-on-view" data-text="Selected Case Studies">Selected Case Studies</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" id="project-filters" role="tablist" aria-label="Filter Projects">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Expanding Interactive Row (Desktop) / Swipe Carousel (Mobile) -->
+          <div id="work-row-container" class="work-row-desktop reveal" aria-live="polite">
+            <!-- Rendered via JS from CV_DATA.projects -->
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-xs font-mono-meta" style="color: var(--text-muted);">
+            <span class="hidden lg:inline">HOVER ANY PANEL TO EXPAND · CLICK FOR FULL CASE STUDY</span>
+            <span class="lg:hidden">SWIPE HORIZONTALLY · TAP CARD FOR DETAILS</span>
+            <span id="project-count-label">06 PROJECTS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 5: KINETIC 3D WORD WHEEL (DRAGGABLE & SCROLL-REACTIVE)
+           ==================================================================== -->
+      <section class="section-p27" aria-label="Core Engineering Disciplines Wheel">
+        <div class="container-p27">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 reveal">
+            <div class="font-mono-meta text-[11px]" style="color: var(--accent);">03 / KINETIC DISCIPLINE WHEEL</div>
+            <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">DRAG TO SPIN · REACTS TO SCROLL VELOCITY</div>
+          </div>
+
+          <div id="wheel-stage" class="wheel-stage rounded-3xl border" style="background: var(--surface-1); border-color: var(--border);">
+            <div id="wheel-cylinder" class="wheel-cylinder">
+              <!-- Populated in 3D circular geometry via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 6: CHRONOLOGICAL RÉSUMÉ, EDUCATION & ORGANIZATION
+           ==================================================================== -->
+      <section id="resume" class="section-p27">
+        <div class="container-p27">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">04 / CAREER CHRONOLOGY</div>
+              <h2 class="section-heading font-medium scramble-on-view" data-text="Experience & Education">Experience &amp; Education</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-toggle-all-exp" class="p27-btn text-xs">Expand All Roles</button>
+              <button type="button" onclick="triggerPrintCV()" class="p27-btn p27-btn-primary text-xs">Print A4 Résumé</button>
+            </div>
+          </div>
+
+          <!-- Experience List (Expandable Editorial Rows) -->
+          <div id="experience-list" class="divide-y border-t border-b" style="border-color: var(--border);">
+            <!-- Populated from CV_DATA.experience -->
+          </div>
+
+          <!-- Education & Organization Editorial Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12 reveal">
+            <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl border" style="background: var(--surface-1); border-color: var(--border);">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="font-mono-meta text-[11px]" style="color: var(--accent);">ACADEMIC FOUNDATION</span>
+                <span class="font-mono-meta text-[11px] px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);" id="edu-gpa-badge">
+                  GPA 3.75 / 4.00
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-medium tracking-tight" id="edu-institution">Universitas Jember</h3>
+              <p class="text-sm sm:text-base mt-1 font-medium" style="color: var(--text-secondary);" id="edu-degree">
+                Bachelor of Engineering (S.T.) — Civil Engineering
+              </p>
+              <p class="font-mono-meta text-[11px] mt-2" style="color: var(--text-muted);" id="edu-period">
+                2017 – 2021 · Jember, East Java
+              </p>
+              <p class="text-sm leading-relaxed mt-4" style="color: var(--text-secondary);" id="edu-highlights"></p>
+            </div>
+
+            <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl border flex flex-col justify-between" style="background: var(--surface-1); border-color: var(--border);">
+              <div>
+                <div class="font-mono-meta text-[11px] mb-4" style="color: var(--accent);">LEADERSHIP &amp; ORGANIZATIONS</div>
+                <ul id="org-list" class="space-y-3.5 text-sm" style="color: var(--text-secondary);">
+                  <!-- Populated from CV_DATA.education.organizations -->
+                </ul>
+              </div>
+              <div class="mt-6 pt-4 border-t font-mono-meta text-[10px]" style="border-color: var(--border); color: var(--text-muted);">
+                ENGINEERING ETHICS · STRUCTURAL RIGOR · MENTORSHIP
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 7: CAPABILITIES & SKILLS MATRIX
+           ==================================================================== -->
+      <section id="skills" class="section-p27">
+        <div class="container-p27">
+          <div class="mb-12 reveal">
+            <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">05 / TECHNICAL MATRIX</div>
+            <h2 class="section-heading font-medium scramble-on-view" data-text="Capabilities & Stack">Capabilities &amp; Stack</h2>
+          </div>
+
+          <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <!-- Populated from CV_DATA.skills -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 8: CONTACT & INTERACTIVE INQUIRY FORM
+           ==================================================================== -->
+      <section id="contact" class="section-p27">
+        <div class="container-p27">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Left Contact Info -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-8 reveal">
+              <div>
+                <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">06 / GET IN TOUCH</div>
+                <h2 class="section-heading font-medium scramble-on-view" data-text="Let’s Connect">Let’s Connect</h2>
+                <p class="mt-4 text-base leading-relaxed" style="color: var(--text-secondary);">
+                  Available for executive discussions on multi-branch facility management, MEP reliability engineering, infrastructure project governance, and operational automation systems.
+                </p>
+              </div>
+
+              <!-- Direct Channels (Email & LinkedIn Only — No Phone Number) -->
+              <div class="space-y-3">
+                <div class="p-4 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--surface-1); border-color: var(--border);">
+                  <div class="min-w-0">
+                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">DIRECT EMAIL</div>
+                    <a id="contact-email-display" href="mailto:amriimaduddin@gmail.com"
+                       class="text-sm font-medium truncate mt-0.5 block hover:underline" style="color: var(--text-primary);">
+                      amriimaduddin@gmail.com
+                    </a>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="btn-copy-email-contact" class="p27-btn text-xs">Copy</button>
+                    <a id="contact-mailto-btn" href="mailto:amriimaduddin@gmail.com" class="p27-btn p27-btn-primary text-xs">
+                      Email <span class="arrow-shift">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <a id="contact-linkedin-link" href="https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id" target="_blank" rel="noopener noreferrer"
+                     class="p-4 rounded-2xl border flex items-center justify-between hover:border-[var(--border-strong)] transition-colors"
+                     style="background: var(--surface-1); border-color: var(--border);">
+                    <div>
+                      <div class="font-mono-meta text-[9px]" style="color: var(--text-muted);">PROFILE</div>
+                      <span class="text-sm font-medium">LinkedIn</span>
+                    </div>
+                    <span class="arrow-shift">↗</span>
+                  </a>
+                  <a id="contact-apps-link" href="https://facilityeast1.github.io" target="_blank" rel="noopener noreferrer"
+                     class="p-4 rounded-2xl border flex items-center justify-between hover:border-[var(--border-strong)] transition-colors"
+                     style="background: var(--surface-1); border-color: var(--border);">
+                    <div>
+                      <div class="font-mono-meta text-[9px]" style="color: var(--text-muted);">SYSTEMS</div>
+                      <span class="text-sm font-medium">Web Apps</span>
+                    </div>
+                    <span class="arrow-shift">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Contact Form (with Sending / Success / Error states) -->
+            <div class="lg:col-span-7 reveal">
+              <form id="contact-form" class="p-6 sm:p-9 rounded-3xl border space-y-5" style="background: var(--surface-1); border-color: var(--border);" novalidate>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-meta text-[11px]" style="color: var(--text-muted);">DIRECT DISPATCH FORM</span>
+                  <span id="gas-status-pill" class="font-mono-meta text-[10px] px-2.5 py-0.5 rounded-full" style="background: var(--surface-2); color: var(--text-muted);">
+                    READY
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cf-name" class="block font-mono-meta text-[10px] mb-1.5" style="color: var(--text-muted);">YOUR NAME *</label>
+                    <input id="cf-name" name="name" type="text" required placeholder="e.g. Budi Santoso"
+                           class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors"
+                           style="background: var(--bg); border-color: var(--border); color: var(--text-primary);" />
+                  </div>
+                  <div>
+                    <label for="cf-email" class="block font-mono-meta text-[10px] mb-1.5" style="color: var(--text-muted);">EMAIL ADDRESS *</label>
+                    <input id="cf-email" name="email" type="email" required placeholder="name@company.com"
+                           class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors"
+                           style="background: var(--bg); border-color: var(--border); color: var(--text-primary);" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cf-subject" class="block font-mono-meta text-[10px] mb-1.5" style="color: var(--text-muted);">TOPIC / SUBJECT</label>
+                  <input id="cf-subject" name="subject" type="text" placeholder="Facility Operations, Project Management, or Collaboration"
+                         class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors"
+                         style="background: var(--bg); border-color: var(--border); color: var(--text-primary);" />
+                </div>
+
+                <div>
+                  <label for="cf-message" class="block font-mono-meta text-[10px] mb-1.5" style="color: var(--text-muted);">MESSAGE *</label>
+                  <textarea id="cf-message" name="message" rows="4" required placeholder="Write your message here..."
+                            class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors resize-y"
+                            style="background: var(--bg); border-color: var(--border); color: var(--text-primary);"></textarea>
+                </div>
+
+                <div id="cf-feedback" class="hidden text-sm px-4 py-3 rounded-xl border"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <span class="text-xs" style="color: var(--text-muted);">Semarang, Central Java · UTC+7 (WIB)</span>
+                  <button type="submit" id="cf-submit-btn" class="p27-btn p27-btn-primary px-6">
+                    <span id="cf-submit-label">Send Message</span>
+                    <span class="arrow-shift">→</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t py-10" style="border-color: var(--border);">
+      <div class="container-p27 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="text-xs" style="color: var(--text-muted);">
+          © <span id="footer-year">2026</span> <strong style="color: var(--text-primary);">Muhammad Amri Imaduddin Al Maghribi</strong>. Engineered with precision.
+        </div>
+        <div class="flex items-center gap-4 font-mono-meta text-[10px]" style="color: var(--text-muted);">
+          <a href="#top" class="hover:underline" style="color: var(--text-primary);">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING CURSOR CAPTION (DESKTOP WORK ROW)
+       ======================================================================== -->
+  <div id="cursor-caption" class="cursor-caption" aria-hidden="true">
+    <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>
+    <span id="cursor-caption-title">Project Title</span>
+    <span style="opacity: 0.55;">·</span>
+    <span id="cursor-caption-role" style="opacity: 0.8;">Role</span>
+    <span>↗</span>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER CASE STUDY DETAIL DRAWER
+       ======================================================================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="project-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="flex items-center justify-between px-6 py-5 border-b" style="border-color: var(--border);">
+      <div class="font-mono-meta text-[11px]" style="color: var(--accent);" id="drawer-index">CASE STUDY 01 / 07</div>
+      <button type="button" id="btn-close-drawer" class="p27-icon-btn" aria-label="Close Case Study">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-7 space-y-6" id="drawer-body">
+      <!-- Populated dynamically when a project is clicked -->
+    </div>
+
+    <div class="px-6 py-4 border-t flex items-center justify-between gap-3" style="border-color: var(--border); background: var(--bg);">
+      <button type="button" id="btn-drawer-prev" class="p27-btn text-xs">← Previous</button>
+      <button type="button" id="btn-drawer-next" class="p27-btn text-xs">Next →</button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="p27-toast" class="p27-toast" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+    <span id="p27-toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       DEDICATED CLEAN A4 PRINT CV CONTAINER (VISIBLE ONLY ON PRINT / PDF)
+       ======================================================================== -->
+  <div id="print-cv-sheet" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT — SINGLE SOURCE OF TRUTH (`CV_DATA`) + FRAMER PHYSICS
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * 1. SINGLE SOURCE OF TRUTH — CV_DATA
+     * Ubah profil, email, nomor WhatsApp, URL foto profil, dan thumbnail proyek
+     * cukup di objek ini saja. Mendukung link gambar langsung maupun link share
+     * Google Drive (otomatis dikonversi oleh fungsi resolveImageUrl).
+     * ========================================================================
+     */
+    const CV_DATA = {
+      profile: {
+        fullName: "Muhammad Amri Imaduddin Al Maghribi",
+        brandName: "Amri Imaduddin",
+        headline: "Facility Management Manager East 1 · Civil Engineer · Operational Automation",
+        statusBadge: "Facility Management Manager at Biznet (Central Java & DIY)",
+        location: "Semarang, Central Java, Indonesia",
+        linkedin: "https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id",
+        email: "amriimaduddin@gmail.com",
+        portfolioUrl: "https://facilityeast1.github.io",
+        /* GANTI URL FOTO PROFIL DI SINI — otomatis tampil di Hero Utama (yang mengecil saat scroll) & di 3D Lanyard Badge */
+        photoUrl: "",
+        /* OPSIONAL: GANTI URL FOTO BANNER HERO FULL-BLEED DI SINI */
+        heroBannerUrl: "",
+        summary: "Results-driven Civil Engineering graduate and Facility Management leader with progressive expertise spanning multi-branch telecom infrastructure operations, MEP systems standardization, high-rise structural inspection, and national transportation engineering. Currently leading Facility Management for Area East 1 (Central Java & Yogyakarta) at PT. Supra Primatama Nusantara (Biznet), uniting rigorous civil and MEP governance with in-house web application automation to elevate operational uptime, regulatory safety compliance, and cost efficiency."
+      },
+
+      metrics: [
+        { value: "4", suffix: " ROs", label: "Regional Coverage", detail: "RO 07 · 08 · 20 · 21 (Jateng & DIY)" },
+        { value: "7", suffix: "+", label: "Years Engineering", detail: "Civil, Infrastructure & Facility Ops" },
+        { value: "3.75", suffix: "", label: "Civil Eng. GPA", detail: "Universitas Jember (Scale 4.00)" },
+        { value: "6", suffix: "", label: "Flagship Projects", detail: "Technocenter, Infra & Digital Suite" }
+      ],
+
+      wheelDisciplines: [
+        "FACILITY MANAGEMENT",
+        "MEP STANDARDIZATION",
+        "CIVIL ENGINEERING",
+        "GOOGLE APPS SCRIPT",
+        "HVAC & ELECTRICAL PANELS",
+        "SNI 2847:2019 STRUCTURAL",
+        "BOQ / RAB & AHSP",
+        "FIRE SAFETY & UPS",
+        "MULTI-BRANCH OPERATIONS",
+        "OPERATIONAL AUTOMATION"
+      ],
+
+      experience: [
+        {
+          id: "biznet-mgr",
+          company: "PT. Supra Primatama Nusantara (Biznet)",
+          role: "Facility Management Manager — Area East 1 (Central Java & DIY)",
+          period: "Jan 2025 – Present",
+          location: "Semarang, Central Java (Coverage: RO 07, RO 08, RO 20, RO 21)",
+          type: "Current Role",
+          bullets: [
+            "Spearhead regional facility management operations across Central Java and Yogyakarta (DIY), leading Facility Supervisors (SPV) and Field Engineers to safeguard continuous uptime across multi-city branch and core network facilities.",
+            "Standardize reliability and preventive maintenance protocols for mission-critical MEP infrastructure: electrical distribution panels, Daikin HVAC systems, UPS & backup power generators, and fire protection compliance (APAR & life-safety governance).",
+            "Direct OPEX and CAPEX budget planning, strategic vendor centralization, preventive maintenance contract negotiations, and executive reporting/escalation to the VP of Service Delivery.",
+            "Architected and deployed the internal Facility East 1 Command Center ecosystem (Google Apps Script & GitHub Pages)—integrating branch issue tracking, electrical panel monitoring, automated UPS battery PDF reporting, AHSP BOQ/RAB calculators, and an AI Troubleshooting Assistant for field technicians."
+          ]
+        },
+        {
+          id: "biznet-spv",
+          company: "PT. Supra Primatama Nusantara (Biznet)",
+          role: "Facility Supervisor (SPV Facility) & Civil Facility Engineer",
+          period: "Jan 2022 – Dec 2024",
+          location: "Central Java & DIY",
+          type: "Full-Time",
+          bullets: [
+            "Directed civil engineering supervision, interior fit-outs, renovations, and scheduled maintenance across branch offices and flagship facilities, including Biznet Technocenter Semarang and Biznet Technocenter Yogyakarta Jefferson.",
+            "Executed building structural & MEP feasibility audits, BOQ/RAB engineering cost estimations, and K3 occupational safety enforcement to sustain zero-downtime branch operations.",
+            "Managed external contractors and technical vendors end-to-end from initial site survey and quality control through formal handover (BAST)."
+          ]
+        },
+        {
+          id: "pupr",
+          company: "Ministry of Public Works and Housing (Kementerian PUPR)",
+          role: "Community Facilitator (TPM) & Technical Validator — P3-TGAI Program",
+          period: "Jun 2021 – Jan 2022",
+          location: "East Java · National Irrigation Infrastructure Program",
+          type: "Government Program",
+          bullets: [
+            "Facilitated and technically validated Water User Farmer Associations (P3A) under the Accelerated Improvement of Irrigation Water Use (P3-TGAI) initiative.",
+            "Guided field topographic surveys, engineering drawings and RAB budget validation, tertiary irrigation canal construction quality assurance, and compliant physical/administrative accountability reporting to Kementerian PUPR."
+          ]
+        },
+        {
+          id: "petrokimia",
+          company: "PT Petrokimia Gresik",
+          role: "Media & Corporate Documentation Support",
+          period: "2021",
+          location: "Gresik, East Java",
+          type: "Corporate Support",
+          bullets: [
+            "Contributed to corporate visual documentation governance, media communications, and institutional publication workflows."
+          ]
+        },
+        {
+          id: "jasamarga",
+          company: "PT Jasa Marga (Persero) Tbk & CV Abyakta Consultant",
+          role: "Transportation Engineering Surveyor / Road Inventory Surveyor",
+          period: "2018 – 2021",
+          location: "Trans Java Toll Corridor (Probolinggo – Banyuwangi)",
+          type: "Infrastructure Study",
+          bullets: [
+            "Executed transportation engineering field surveys and systematic Road Inventory Surveys supporting the Trans Java Toll Road planning study along the Probolinggo–Banyuwangi corridor.",
+            "Acquired geometric roadway and traffic datasets and conducted highway capacity analysis as technical baseline input for toll road infrastructure development."
+          ]
+        },
+        {
+          id: "ptpp",
+          company: "PT PP (Persero) Tbk",
+          role: "Civil Engineering Intern — Grand Shamaya Apartment Project",
+          period: "Jan 2020 – Feb 2020",
+          location: "Surabaya, East Java",
+          type: "Project Internship",
+          bullets: [
+            "Reviewed and prepared structural shop drawings for the Grand Shamaya Apartment high-rise residential development in Surabaya.",
+            "Conducted on-site structural reinforcement inspections, structural formwork engineering checks, quantity surveying (volume take-off), and structural element modeling."
+          ]
+        },
+        {
+          id: "unej-ta",
+          company: "Universitas Jember — Faculty of Engineering (Civil Engineering)",
+          role: "Teaching Assistant (Asisten Dosen)",
+          period: "2018 – 2020",
+          location: "Jember, East Java",
+          type: "Academic",
+          bullets: [
+            "Mentored undergraduate civil engineering students in laboratory practicums, structural and analytical coursework, and technical evaluations."
+          ]
+        }
+      ],
+
+      projects: [
+        {
+          id: "east1-suite",
+          index: "01",
+          title: "Facility East 1 Command Center & Digital Engineering Suite",
+          shortTitle: "East 1 Digital Suite",
+          category: "Digital Suite",
+          year: "2024 – Present",
+          role: "Creator & Lead Developer",
+          location: "Central Java & DIY (Cloud Web Suite)",
+          /* GANTI URL THUMBNAIL PROYEK DI SINI (kosongkan "" untuk poster grafis arsitektural) */
+          imageUrl: "",
+          palette: ["#111824", "#18283B", "#E54D2E"],
+          summary: "In-house operational web application ecosystem powering multi-branch facility operations and structural calculations across East 1.",
+          scope: "Architected and deployed an integrated suite of production web apps built on Google Apps Script and GitHub Pages: Branch Issue Tracker, Electrical Panel Monitoring, Automated UPS Battery PDF Maintenance Report Generator, AHSP 2025/2026 BOQ Calculator, SNI 2847:2019 Reinforced Concrete Calculator, and an AI Troubleshooting Assistant.",
+          deliverables: [
+            "Automated PDF maintenance report engine for UPS battery & electrical panel audits",
+            "AHSP 2025/2026 BOQ/RAB estimator & SNI 2847:2019 reinforced concrete calculation suite",
+            "Centralized branch issue tracking & AI field technician troubleshooting assistant"
+          ],
+          tags: ["Google Apps Script", "GitHub Pages", "Automated PDF", "SNI 2847:2019", "AI Assistant"],
+          liveUrl: "https://facilityeast1.github.io"
+        },
+        {
+          id: "btc-jogja",
+          index: "02",
+          title: "Biznet Technocenter Yogyakarta Jefferson",
+          shortTitle: "BTC Yogyakarta",
+          category: "Facility & MEP",
+          year: "2023 – 2024",
+          role: "Civil & Facility Engineer",
+          location: "Yogyakarta, DIY",
+          imageUrl: "",
+          palette: ["#1B1917", "#2E251F", "#D97706"],
+          summary: "Civil supervision, building infrastructure readiness, and mission-critical MEP systems standardization for a flagship Technocenter.",
+          scope: "Led technical civil inspections, interior/architectural readiness validation, and strict standardization of electrical power distribution, Daikin HVAC performance, and fire safety systems.",
+          deliverables: [
+            "Civil & architectural fit-out supervision and punch-list rectification",
+            "MEP system commissioning (Electrical Panels, Daikin HVAC, UPS & Fire Safety)",
+            "Preventive maintenance baseline & formal technical handover (BAST)"
+          ],
+          tags: ["Technocenter", "MEP Standardization", "Civil Supervision", "Commissioning"]
+        },
+        {
+          id: "btc-semarang",
+          index: "03",
+          title: "Biznet Technocenter Semarang",
+          shortTitle: "BTC Semarang",
+          category: "Facility & MEP",
+          year: "2022 – 2024",
+          role: "Civil & Facility Supervisor",
+          location: "Semarang, Central Java",
+          imageUrl: "",
+          palette: ["#141B19", "#1E302A", "#10B981"],
+          summary: "Comprehensive facility readiness, electrical/HVAC/fire-safety compliance, and operational launch governance.",
+          scope: "Supervised facility infrastructure readiness, critical MEP equipment installation and load testing, safety compliance, and technical readiness leading into the Semarang Technocenter grand opening.",
+          deliverables: [
+            "Electrical panel load validation, backup power & HVAC verification",
+            "APAR & fire-safety standardization across operational zones",
+            "End-to-end vendor coordination toward zero-defect grand opening"
+          ],
+          tags: ["Facility Supervision", "HVAC & Electrical", "Fire Safety", "Grand Opening"]
+        },
+        {
+          id: "grand-shamaya",
+          index: "04",
+          title: "Grand Shamaya Apartment (PT PP Persero Tbk)",
+          shortTitle: "Grand Shamaya",
+          category: "Civil & Infra",
+          year: "2020",
+          role: "Civil Engineering Intern",
+          location: "Surabaya, East Java",
+          imageUrl: "",
+          palette: ["#1A1924", "#2D2A42", "#8B5CF6"],
+          summary: "High-rise residential structural inspection, shop drawing verification, formwork analysis, and quantity surveying.",
+          scope: "Contributed to site engineering operations for a high-rise residential tower in Surabaya—covering shop drawing review, structural formwork engineering checks, volume quantity surveying, and on-site structural inspections.",
+          deliverables: [
+            "High-rise structural shop drawing review & field verification",
+            "Structural formwork analysis & reinforcement inspection on site",
+            "Quantity surveying (BOQ volume calculations) & structural element modeling"
+          ],
+          tags: ["High-Rise", "Shop Drawings", "Formwork Analysis", "Quantity Surveying"]
+        },
+        {
+          id: "trans-java",
+          index: "05",
+          title: "Trans Java Toll Road Study (Probolinggo–Banyuwangi)",
+          shortTitle: "Trans Java Toll",
+          category: "Civil & Infra",
+          year: "2018 – 2021",
+          role: "Transportation Engineering Surveyor",
+          location: "East Java Corridor",
+          imageUrl: "",
+          palette: ["#181A1F", "#282E38", "#64748B"],
+          summary: "Road Inventory Survey and highway traffic capacity analysis supporting Trans Java Toll Road infrastructure planning.",
+          scope: "Executed transportation engineering field surveys and Road Inventory Surveys in collaboration with PT Jasa Marga (Persero) Tbk and CV Abyakta Consultant for the Probolinggo–Banyuwangi corridor.",
+          deliverables: [
+            "Systematic Road Inventory Survey & corridor geometric condition mapping",
+            "Traffic volume data acquisition and roadway capacity evaluation",
+            "Technical baseline dataset for toll road feasibility & planning"
+          ],
+          tags: ["Toll Infrastructure", "Road Inventory", "Traffic Analysis", "Jasa Marga"]
+        },
+        {
+          id: "p3tgai-pupr",
+          index: "06",
+          title: "P3-TGAI Irrigation Program (Ministry of PUPR)",
+          shortTitle: "PUPR P3-TGAI",
+          category: "Civil & Infra",
+          year: "2021 – 2022",
+          role: "Community Facilitator (TPM) & Validator",
+          location: "Indonesia (Kementerian PUPR)",
+          imageUrl: "",
+          palette: ["#131C1E", "#1A3238", "#06B6D4"],
+          summary: "Technical design facilitation, RAB cost validation, and construction quality assurance for tertiary irrigation networks.",
+          scope: "Validated P3A farmer groups, supervised technical drawings and cost estimates (RAB), monitored tertiary irrigation canal construction quality, and delivered compliant physical & administrative reporting.",
+          deliverables: [
+            "Site survey, technical drawing preparation & RAB cost validation",
+            "Field construction quality supervision of tertiary irrigation channels",
+            "Full physical & financial compliance reporting to Kementerian PUPR"
+          ],
+          tags: ["Water Resources", "RAB Validation", "Quality Control", "Kementerian PUPR"]
+        }
+      ],
+
+      education: {
+        institution: "Universitas Jember",
+        degree: "Bachelor of Engineering (S1 / S.T.) — Civil Engineering",
+        period: "2017 – 2021",
+        location: "Jember, East Java",
+        gpa: "3.75 / 4.00",
+        highlights: "Focused on structural engineering, construction management, transportation engineering, and water resources—graduating with a 3.75/4.00 GPA while actively mentoring peers as a Civil Engineering Teaching Assistant.",
+        organizations: [
+          { title: "Teaching Assistant (Asisten Dosen)", period: "2018 – 2020", detail: "Faculty of Engineering, Civil Engineering — Practicum mentoring & technical analysis evaluation." },
+          { title: "Himpunan Mahasiswa Teknik Sipil (HMTS)", period: "2017 – 2020", detail: "Active contributor in student engineering governance, technical workshops, and organizational leadership." },
+          { title: "Komisi Informasi Mahasiswa", period: "2018 – 2020", detail: "Managed information transparency, institutional communication, and student governance outreach." }
+        ]
+      },
+
+      skills: [
+        {
+          index: "01",
+          category: "Facility & MEP Operations",
+          description: "Zero-downtime regional facility leadership across multi-branch telecom & technocenter infrastructure.",
+          items: [
+            "Multi-Branch Facility Management",
+            "Electrical Distribution Panels",
+            "HVAC Systems (Daikin)",
+            "UPS & Generator Maintenance",
+            "Fire Safety & APAR Standardization",
+            "Vendor & OPEX/CAPEX Management"
+          ]
+        },
+        {
+          index: "02",
+          category: "Civil & Structural Engineering",
+          description: "End-to-end building & infrastructure governance grounded in Indonesian National Standards (SNI).",
+          items: [
+            "Structural Analysis (SNI 2847:2019, 1726:2019, 1727:2020)",
+            "Owner's Project Management",
+            "BOQ / RAB & AHSP Estimation",
+            "Shop Drawing Review",
+            "Building & Formwork Inspection",
+            "Road Inventory & Traffic Capacity Analysis"
+          ]
+        },
+        {
+          index: "03",
+          category: "Digital & Automation",
+          description: "Building custom internal engineering tools that eliminate manual reporting bottlenecks.",
+          items: [
+            "Google Apps Script Web Apps",
+            "HTML5 / CSS3 / Vanilla JS",
+            "GitHub Pages Deployment",
+            "Automated PDF Reporting",
+            "Operational Dashboard Architecture",
+            "AI Field Troubleshooting Workflows"
+          ]
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. UTILITY HELPERS (IMAGE DRIVE RESOLVER, CLIPBOARD, TOAST, SCRAMBLE)
+       ======================================================================== */
+    function resolveImageUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      // Otomatis konversi link share Google Drive menjadi direct image URL
+      const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      if (trimmed.includes('drive.google.com') && driveMatch && driveMatch[1]) {
+        return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
+      }
+      return trimmed;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('p27-toast');
+      const msgEl = document.getElementById('p27-toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /**
+     * Safe clipboard copy compatible with sandboxed Google Apps Script iframes
+     * (Uses document.execCommand('copy') as primary reliable fallback).
+     */
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.top = '-9999px';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (copied) {
+          showToast(successMsg || 'Copied: ' + text);
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg || 'Copied: ' + text))
+          .catch(() => showToast('Email: ' + text));
+      } else {
+        showToast('Email: ' + text);
+      }
+    }
+
+    function isMotionEnabled() {
+      return document.documentElement.getAttribute('data-motion') !== 'off';
+    }
+
+    /**
+     * Scrambling Headline / Nav Text Effect (PERSONA 27 Signature)
+     */
+    const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+    function runTextScramble(el, targetText) {
+      if (!el || !isMotionEnabled()) {
+        if (el && targetText) el.textContent = targetText;
+        return;
+      }
+      const finalText = targetText || el.dataset.text || el.textContent;
+      if (el._scrambleRaf) cancelAnimationFrame(el._scrambleRaf);
+
+      let iteration = 0;
+      const totalFrames = Math.max(18, finalText.length * 1.4);
+
+      function step() {
+        const progress = iteration / totalFrames;
+        const revealCount = Math.floor(progress * finalText.length);
+        let out = '';
+        for (let i = 0; i < finalText.length; i++) {
+          const ch = finalText[i];
+          if (ch === ' ' || ch === '&' || ch === '’') {
+            out += ch;
+          } else if (i < revealCount) {
+            out += ch;
+          } else {
+            out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          }
+        }
+        el.textContent = out;
+        iteration++;
+        if (iteration <= totalFrames) {
+          el._scrambleRaf = requestAnimationFrame(step);
+        } else {
+          el.textContent = finalText;
+        }
+      }
+      el._scrambleRaf = requestAnimationFrame(step);
+    }
+
+    /* ========================================================================
+       3. HYDRATE UI & PRINT CV FROM `CV_DATA`
+       ======================================================================== */
+    function hydrateProfile() {
+      const p = CV_DATA.profile;
+      document.getElementById('nav-brand-name').textContent = p.brandName;
+      document.getElementById('hero-status-badge').textContent = p.statusBadge;
+      document.getElementById('badge-name').textContent = p.brandName;
+      document.getElementById('badge-role').textContent = 'Facility Management Manager';
+      document.getElementById('about-summary-primary').textContent = p.summary;
+
+      document.getElementById('hero-linkedin-link').href = p.linkedin;
+      document.getElementById('contact-linkedin-link').href = p.linkedin;
+
+      const mailHref = 'mailto:' + p.email;
+      document.getElementById('hero-mailto-link').href = mailHref;
+      document.getElementById('contact-mailto-btn').href = mailHref;
+      const emailDisplayEl = document.getElementById('contact-email-display');
+      emailDisplayEl.textContent = p.email;
+      emailDisplayEl.href = mailHref;
+
+      if (p.portfolioUrl) {
+        document.getElementById('hero-suite-link').href = p.portfolioUrl;
+        document.getElementById('contact-apps-link').href = p.portfolioUrl;
+      }
+
+      // Profile Photo in BOTH Opening Split-Hero & 3D Lanyard Credential
+      const resolvedPhoto = resolveImageUrl(p.photoUrl);
+      if (resolvedPhoto) {
+        const heroImg = document.getElementById('hero-portrait-img');
+        const heroFallback = document.getElementById('hero-portrait-fallback');
+        heroImg.src = resolvedPhoto;
+        heroImg.onload = () => {
+          heroImg.classList.remove('hidden');
+          heroFallback.classList.add('hidden');
+        };
+        heroImg.onerror = () => {
+          heroImg.classList.add('hidden');
+          heroFallback.classList.remove('hidden');
+        };
+
+        const img = document.getElementById('lanyard-photo');
+        const fallback = document.getElementById('lanyard-photo-fallback');
+        img.src = resolvedPhoto;
+        img.onload = () => {
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        };
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+      }
+
+      // Optional Hero Showcase Banner Image
+      const resolvedBanner = resolveImageUrl(p.heroBannerUrl);
+      if (resolvedBanner) {
+        const bImg = document.getElementById('hero-banner-img');
+        bImg.src = resolvedBanner;
+        bImg.onload = () => bImg.classList.remove('hidden');
+        bImg.onerror = () => bImg.classList.add('hidden');
+      }
+
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+    }
+
+    /**
+     * Render Odometer Metric Cards
+     */
+    function renderMetrics() {
+      const grid = document.getElementById('odometer-grid');
+      grid.innerHTML = CV_DATA.metrics.map((m, idx) => {
+        const chars = String(m.value).split('').map((ch) => {
+          if (/\d/.test(ch)) {
+            const digits = [0,1,2,3,4,5,6,7,8,9].map(d => `<span>${d}</span>`).join('');
+            return `<span class="odometer-digit-col" data-target="${ch}">${digits}</span>`;
+          }
+          return `<span>${escapeHtml(ch)}</span>`;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border flex flex-col justify-between gap-2"
+               style="background: var(--surface-1); border-color: var(--border);">
+            <div class="text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums flex items-baseline">
+              <span class="odometer-wrap" data-odo-index="${idx}">${chars}</span>
+              <span class="text-lg font-medium ml-0.5" style="color: var(--accent);">${escapeHtml(m.suffix)}</span>
+            </div>
+            <div>
+              <div class="text-xs font-semibold" style="color: var(--text-primary);">${escapeHtml(m.label)}</div>
+              <div class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted);">${escapeHtml(m.detail)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function triggerOdometers() {
+      document.querySelectorAll('.odometer-digit-col').forEach((col, i) => {
+        const target = parseInt(col.dataset.target || '0', 10);
+        if (!isMotionEnabled()) {
+          col.style.transform = `translateY(-${target * 1.05}em)`;
+          return;
+        }
+        setTimeout(() => {
+          col.style.transform = `translateY(-${target * 1.05}em)`;
+        }, i * 95);
+      });
+    }
+
+    /**
+     * Render Architectural SVG Poster Fallback for Project Cards without Photo URL
+     */
+    function buildProjectPosterSVG(project) {
+      const [c1, c2, accent] = project.palette || ['#16161B', '#25252D', '#E54D2E'];
+      return `
+        <svg class="work-panel-bg" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pg-${project.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="720" fill="url(#pg-${project.id})" />
+          <g stroke="rgba(255,255,255,0.09)" stroke-width="1">
+            <path d="M0 120H600M0 240H600M0 360H600M0 480H600M0 600H600" />
+            <path d="M120 0V720M240 0V720M360 0V720M480 0V720" />
+          </g>
+          <circle cx="440" cy="210" r="150" fill="none" stroke="${accent}" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.7" />
+          <circle cx="440" cy="210" r="88" fill="${accent}" opacity="0.14" />
+          <rect x="64" y="130" width="210" height="280" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          <path d="M64 130L274 410M274 130L64 410" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <text x="64" y="106" fill="rgba(255,255,255,0.35)" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">PROJECT // ${project.index}</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Render Filter Tabs & Interactive Expanding Work Row
+     */
+    let activeProjectFilter = 'All';
+    let currentFilteredProjects = [...CV_DATA.projects];
+
+    function renderProjectFilters() {
+      const categories = ['All', 'Facility & MEP', 'Digital Suite', 'Civil & Infra'];
+      const container = document.getElementById('project-filters');
+      container.innerHTML = categories.map(cat => {
+        const count = cat === 'All'
+          ? CV_DATA.projects.length
+          : CV_DATA.projects.filter(p => p.category === cat).length;
+        const active = cat === activeProjectFilter;
+        return `
+          <button type="button" data-filter="${escapeHtml(cat)}"
+                  class="project-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
+                  style="background: ${active ? 'var(--text-primary)' : 'var(--surface-1)'};
+                         color: ${active ? 'var(--bg)' : 'var(--text-secondary)'};
+                         border-color: ${active ? 'var(--text-primary)' : 'var(--border)'};">
+            ${escapeHtml(cat)} <span class="opacity-65 ml-1 tabular-nums">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.project-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProjectFilter = btn.dataset.filter;
+          renderProjectFilters();
+          renderWorkRow();
+        });
+      });
+    }
+
+    function renderWorkRow() {
+      const container = document.getElementById('work-row-container');
+      currentFilteredProjects = activeProjectFilter === 'All'
+        ? CV_DATA.projects
+        : CV_DATA.projects.filter(p => p.category === activeProjectFilter);
+
+      document.getElementById('project-count-label').textContent =
+        String(currentFilteredProjects.length).padStart(2, '0') + ' PROJECTS';
+
+      container.innerHTML = currentFilteredProjects.map((proj) => {
+        const imgUrl = resolveImageUrl(proj.imageUrl);
+        const mediaMarkup = imgUrl
+          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(proj.title)}" class="work-panel-bg" onerror="this.style.display='none'" />${buildProjectPosterSVG(proj)}`
+          : buildProjectPosterSVG(proj);
+
+        return `
+          <article class="work-panel group" tabindex="0" role="button"
+                   data-project-id="${escapeHtml(proj.id)}"
+                   data-caption-title="${escapeHtml(proj.shortTitle)}"
+                   data-caption-role="${escapeHtml(proj.role)}"
+                   aria-label="Open Case Study: ${escapeHtml(proj.title)}">
+            ${mediaMarkup}
+            <div class="work-panel-scrim"></div>
+
+            <!-- Top Metadata Row -->
+            <div class="relative z-10 p-5 flex items-center justify-between gap-2 text-white">
+              <span class="font-mono-meta text-[11px] px-2.5 py-1 rounded-full bg-black/45 border border-white/15 backdrop-blur-sm">
+                ${escapeHtml(proj.index)}
+              </span>
+              <span class="font-mono-meta text-[10px] text-white/75 truncate">
+                ${escapeHtml(proj.year)}
+              </span>
+            </div>
+
+            <!-- Bottom Title & Hover Details -->
+            <div class="relative z-10 p-5 text-white">
+              <div class="font-mono-meta text-[10px] mb-1.5" style="color: #F26040;">
+                ${escapeHtml(proj.category)}
+              </div>
+              <h3 class="text-lg sm:text-xl font-medium leading-snug tracking-tight">
+                ${escapeHtml(proj.title)}
+              </h3>
+              <div class="work-panel-details mt-3 space-y-3">
+                <p class="text-xs sm:text-sm text-white/80 line-clamp-2 leading-relaxed">
+                  ${escapeHtml(proj.summary)}
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                  <span class="text-xs font-medium text-white/90">${escapeHtml(proj.role)}</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-mono-meta text-[#F26040]">
+                    CASE STUDY <span class="arrow-shift">↗</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      attachWorkRowInteractions();
+    }
+
+    /**
+     * Render Chronological Experience Accordions & Education
+     */
+    function renderResume() {
+      const list = document.getElementById('experience-list');
+      list.innerHTML = CV_DATA.experience.map((exp, idx) => {
+        const isOpenDefault = idx < 2; // Open current Biznet roles by default
+        return `
+          <article class="exp-item py-6 sm:py-7 ${isOpenDefault ? 'open' : ''}" data-exp-id="${escapeHtml(exp.id)}">
+            <button type="button" class="exp-toggle w-full text-left grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start focus:outline-none group">
+              <div class="lg:col-span-4">
+                <div class="font-mono-meta text-[11px] tabular-nums" style="color: ${idx === 0 ? 'var(--accent)' : 'var(--text-muted)'};">
+                  ${escapeHtml(exp.period)}
+                </div>
+                <div class="text-sm font-medium mt-1" style="color: var(--text-secondary);">
+                  ${escapeHtml(exp.company)}
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <h3 class="text-lg sm:text-xl font-medium tracking-tight group-hover:text-[var(--accent)] transition-colors">
+                  ${escapeHtml(exp.role)}
+                </h3>
+                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs" style="color: var(--text-muted);">
+                  <span>${escapeHtml(exp.location)}</span>
+                  <span>·</span>
+                  <span class="font-mono-meta text-[10px] px-2 py-0.5 rounded-full" style="background: var(--surface-2); color: var(--text-secondary);">
+                    ${escapeHtml(exp.type)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-1 flex lg:justify-end">
+                <span class="w-8 h-8 rounded-full border inline-flex items-center justify-center exp-chevron"
+                      style="border-color: var(--border); background: var(--surface-1);">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div class="exp-content">
+              <div class="exp-inner">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+                  <div class="hidden lg:block lg:col-span-4"></div>
+                  <div class="lg:col-span-8">
+                    <ul class="space-y-2.5 text-sm sm:text-[0.94rem] leading-relaxed" style="color: var(--text-secondary);">
+                      ${exp.bullets.map(b => `
+                        <li class="flex items-start gap-3">
+                          <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent);"></span>
+                          <span>${escapeHtml(b)}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.exp-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.exp-item');
+          item.classList.toggle('open');
+        });
+      });
+
+      // Education & Organizations
+      const edu = CV_DATA.education;
+      document.getElementById('edu-gpa-badge').textContent = 'GPA ' + edu.gpa;
+      document.getElementById('edu-institution').textContent = edu.institution;
+      document.getElementById('edu-degree').textContent = edu.degree;
+      document.getElementById('edu-period').textContent = `${edu.period} · ${edu.location}`;
+      document.getElementById('edu-highlights').textContent = edu.highlights;
+
+      document.getElementById('org-list').innerHTML = edu.organizations.map(org => `
+        <li class="pb-3 border-b last:border-b-0 last:pb-0" style="border-color: var(--border);">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="font-medium" style="color: var(--text-primary);">${escapeHtml(org.title)}</strong>
+            <span class="font-mono-meta text-[10px] shrink-0" style="color: var(--text-muted);">${escapeHtml(org.period)}</span>
+          </div>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(org.detail)}</p>
+        </li>
+      `).join('');
+    }
+
+    /**
+     * Render Skills Matrix
+     */
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = CV_DATA.skills.map(group => `
+        <div class="p-6 sm:p-7 rounded-3xl border flex flex-col justify-between gap-6 transition-colors hover:border-[var(--border-strong)]"
+             style="background: var(--surface-1); border-color: var(--border);">
+          <div>
+            <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">${escapeHtml(group.index)} / DOMAIN</div>
+            <h3 class="text-xl font-medium tracking-tight">${escapeHtml(group.category)}</h3>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(group.description)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t" style="border-color: var(--border);">
+            ${group.items.map(skill => `
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border"
+                    style="background: var(--surface-2); border-color: var(--border); color: var(--text-primary);">
+                ${escapeHtml(skill)}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Build Clean Dedicated A4 Executive Print CV (Hidden on Screen, Crisp on PDF Print)
+     */
+    function buildPrintCVSheet() {
+      const p = CV_DATA.profile;
+      const sheet = document.getElementById('print-cv-sheet');
+      sheet.innerHTML = `
+        <header style="border-bottom: 1.5pt solid #111113; padding-bottom: 10pt; margin-bottom: 10pt;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12pt;">
+            <div>
+              <h1 style="font-size:18pt; font-weight:700; margin:0; letter-spacing:-0.02em;">${escapeHtml(p.fullName)}</h1>
+              <div style="font-size:10pt; font-weight:500; color:#E54D2E; margin-top:2pt;">${escapeHtml(p.headline)}</div>
+            </div>
+            <div style="text-align:right; font-size:8.2pt; color:#3F3F46; line-height:1.45;">
+              <div>${escapeHtml(p.location)}</div>
+              <div>${escapeHtml(p.email)}</div>
+              <div>linkedin.com/in/amriimaduddin · facilityeast1.github.io</div>
+            </div>
+          </div>
+        </header>
+
+        <section class="print-section">
+          <div class="print-section-title">Executive Summary</div>
+          <p style="margin:0; color:#27272A;">${escapeHtml(p.summary)}</p>
+        </section>
+
+        <section class="print-section">
+          <div class="print-section-title">Professional Experience</div>
+          ${CV_DATA.experience.map(exp => `
+            <div class="print-entry">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8pt;">
+                <strong style="font-size:9.8pt;">${escapeHtml(exp.role)}</strong>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:8pt; color:#52525B; white-space:nowrap;">${escapeHtml(exp.period)}</span>
+              </div>
+              <div style="font-size:8.6pt; color:#52525B; font-weight:500;">${escapeHtml(exp.company)} — ${escapeHtml(exp.location)}</div>
+              <ul class="print-bullets">
+                ${exp.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </section>
+
+        <section class="print-section">
+          <div class="print-section-title">Selected Key Projects</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7pt 14pt;">
+            ${CV_DATA.projects.map(proj => `
+              <div style="page-break-inside:avoid;">
+                <strong style="font-size:9pt;">${escapeHtml(proj.title)}</strong>
+                <div style="font-size:8pt; color:#E54D2E; font-weight:500;">${escapeHtml(proj.role)} (${escapeHtml(proj.year)})</div>
+                <div style="font-size:8.4pt; color:#27272A; margin-top:1.5pt;">${escapeHtml(proj.scope)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="print-section">
+          <div class="print-section-title">Education &amp; Organizations</div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <strong style="font-size:9.6pt;">${escapeHtml(CV_DATA.education.institution)} — ${escapeHtml(CV_DATA.education.degree)}</strong>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:8pt; color:#52525B;">${escapeHtml(CV_DATA.education.period)} · GPA ${escapeHtml(CV_DATA.education.gpa)}</span>
+          </div>
+          <div style="font-size:8.5pt; color:#27272A; margin-top:3pt;">
+            Organizations: Teaching Assistant (2018–2020), Himpunan Mahasiswa Teknik Sipil, Komisi Informasi Mahasiswa.
+          </div>
+        </section>
+
+        <section class="print-section">
+          <div class="print-section-title">Core Competencies &amp; Tools</div>
+          ${CV_DATA.skills.map(s => `
+            <div style="margin-bottom:3.5pt; font-size:8.6pt;">
+              <strong>${escapeHtml(s.category)}:</strong> <span style="color:#27272A;">${escapeHtml(s.items.join(' · '))}</span>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function triggerPrintCV() {
+      buildPrintCVSheet();
+      showToast('Preparing clean A4 PDF layout...');
+      setTimeout(() => window.print(), 180);
+    }
+
+    /* ========================================================================
+       4A. SIGNATURE ENGINE: SPLIT-HERO SCROLL-SHRINKING PORTRAIT ("Amri [PHOTO] Imaduddin")
+       ======================================================================== */
+    function initSplitHeroScrollShrink() {
+      const section = document.getElementById('split-hero-section');
+      const photoFrame = document.getElementById('split-hero-photo-frame');
+      const wordLeft = document.getElementById('split-word-left');
+      const wordRight = document.getElementById('split-word-right');
+      if (!section || !photoFrame) return;
+
+      let ticking = false;
+      function updateSplitHero() {
+        ticking = false;
+        if (!isMotionEnabled()) {
+          photoFrame.style.transform = 'scale(1)';
+          photoFrame.style.opacity = '1';
+          if (wordLeft) wordLeft.style.transform = 'translate3d(0,0,0)';
+          if (wordRight) wordRight.style.transform = 'translate3d(0,0,0)';
+          return;
+        }
+
+        const rect = section.getBoundingClientRect();
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        // Progress goes 0 (top of page) -> 1 (scrolled through split hero)
+        const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+        // Center photo smoothly shrinks down as user scrolls down
+        const photoScale = 1 - progress * 0.48;
+        const photoOpacity = 1 - progress * 0.35;
+        const photoRadius = Math.round(12 + progress * 16);
+        photoFrame.style.transform = `scale(${photoScale.toFixed(4)})`;
+        photoFrame.style.opacity = photoOpacity.toFixed(3);
+        photoFrame.style.borderRadius = `${photoRadius}px`;
+
+        // Left & Right name words draw gently inward as the center photo shrinks
+        const pull = progress * (window.innerWidth < 640 ? 18 : 46);
+        if (wordLeft) wordLeft.style.transform = `translate3d(${pull.toFixed(1)}px, 0, 0)`;
+        if (wordRight) wordRight.style.transform = `translate3d(-${pull.toFixed(1)}px, 0, 0)`;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateSplitHero);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateSplitHero, { passive: true });
+
+      updateSplitHero();
+    }
+
+    /* ========================================================================
+       4B. SIGNATURE ENGINE: 3D THROWABLE LANYARD CREDENTIAL PHYSICS
+       ======================================================================== */
+    function initLanyardPhysics() {
+      const stage = document.getElementById('lanyard-stage');
+      const cardWrap = document.getElementById('lanyard-card-wrap');
+      const card = document.getElementById('lanyard-card');
+      const strapBack = document.getElementById('strap-path-back');
+      const strapFront = document.getElementById('strap-path-front');
+      const strapStitch = document.getElementById('strap-stitch');
+      const strapClasp = document.getElementById('strap-clasp');
+      const readout = document.getElementById('badge-physics-readout');
+
+      if (!stage || !cardWrap) return;
+
+      const state = {
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        vAngle: 0,
+        tiltX: 0,
+        tiltY: 0,
+        dragging: false,
+        pointerId: null,
+        grabOffsetX: 0,
+        grabOffsetY: 0,
+        lastClientX: 0,
+        lastClientY: 0
+      };
+
+      function getRestPos() {
+        const rect = stage.getBoundingClientRect();
+        return {
+          anchorX: rect.width / 2,
+          anchorY: 8,
+          restX: rect.width / 2,
+          restY: Math.max(108, rect.height * 0.24)
+        };
+      }
+
+      // Initialize card at gentle resting sway
+      function resetCenter() {
+        const { restX, restY } = getRestPos();
+        state.x = restX;
+        state.y = restY;
+        state.vx = isMotionEnabled() ? 3.2 : 0;
+        state.vy = 0;
+        state.angle = isMotionEnabled() ? -0.08 : 0;
+      }
+
+      resetCenter();
+      window.addEventListener('resize', () => {
+        const { restX, restY } = getRestPos();
+        state.x = restX;
+        state.y = restY;
+      });
+
+      cardWrap.addEventListener('pointerdown', (e) => {
+        state.dragging = true;
+        state.pointerId = e.pointerId;
+        cardWrap.classList.add('dragging');
+        cardWrap.setPointerCapture(e.pointerId);
+
+        const stageRect = stage.getBoundingClientRect();
+        const px = e.clientX - stageRect.left;
+        const py = e.clientY - stageRect.top;
+        state.grabOffsetX = state.x - px;
+        state.grabOffsetY = state.y - py;
+        state.lastClientX = e.clientX;
+        state.lastClientY = e.clientY;
+        state.vx = 0;
+        state.vy = 0;
+        readout.textContent = 'DRAGGING';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.dragging || e.pointerId !== state.pointerId) return;
+        const stageRect = stage.getBoundingClientRect();
+        const px = e.clientX - stageRect.left;
+        const py = e.clientY - stageRect.top;
+
+        const dx = e.clientX - state.lastClientX;
+        const dy = e.clientY - state.lastClientY;
+        state.lastClientX = e.clientX;
+        state.lastClientY = e.clientY;
+
+        // Clamp comfortably inside stage bounds
+        state.x = Math.max(55, Math.min(stageRect.width - 55, px + state.grabOffsetX));
+        state.y = Math.max(40, Math.min(stageRect.height - 120, py + state.grabOffsetY));
+
+        // Capture throw momentum
+        state.vx = dx * 0.92;
+        state.vy = dy * 0.92;
+        state.vAngle = dx * 0.008;
+      });
+
+      function endDrag(e) {
+        if (!state.dragging || e.pointerId !== state.pointerId) return;
+        state.dragging = false;
+        cardWrap.classList.remove('dragging');
+        readout.textContent = 'SETTLING';
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // Subtle hover 3D tilt when not dragging
+      stage.addEventListener('pointermove', (e) => {
+        if (state.dragging || !isMotionEnabled()) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        state.tiltY = nx * 13;
+        state.tiltX = -ny * 9;
+        card.style.setProperty('--sheen-x', `${nx * 35}%`);
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        state.tiltX = 0;
+        state.tiltY = 0;
+        card.style.setProperty('--sheen-x', '0%');
+      });
+
+      // Finish Pills & PVC Sleeve Switch
+      document.querySelectorAll('.finish-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const finish = btn.dataset.finish;
+          card.setAttribute('data-finish', finish);
+          document.querySelectorAll('.finish-pill').forEach(b => {
+            const active = b.dataset.finish === finish;
+            b.style.background = active ? 'var(--text-primary)' : 'var(--surface-1)';
+            b.style.color = active ? 'var(--bg)' : 'var(--text-secondary)';
+            b.style.borderColor = active ? 'var(--text-primary)' : 'var(--border)';
+          });
+        });
+      });
+
+      const sleeveBtn = document.getElementById('btn-toggle-sleeve');
+      sleeveBtn.addEventListener('click', () => {
+        const next = cardWrap.getAttribute('data-sleeve') === 'on' ? 'off' : 'on';
+        cardWrap.setAttribute('data-sleeve', next);
+        sleeveBtn.textContent = 'PVC SLEEVE: ' + next.toUpperCase();
+      });
+
+      // 60FPS Spring-Pendulum Animation Loop
+      function tick() {
+        const { anchorX, anchorY, restX, restY } = getRestPos();
+        const motionOn = isMotionEnabled();
+
+        if (!state.dragging) {
+          if (motionOn) {
+            // Spring restoring force back to lanyard hanging rest point
+            const k = 0.052;
+            const damping = 0.90;
+            const ax = (restX - state.x) * k;
+            const ay = (restY - state.y) * k;
+            state.vx = (state.vx + ax) * damping;
+            state.vy = (state.vy + ay) * damping;
+            state.x += state.vx;
+            state.y += state.vy;
+
+            // Natural rotational pendulum swing coupled to horizontal velocity
+            const targetAngle = Math.max(-0.55, Math.min(0.55, (state.x - anchorX) * -0.0028 + state.vx * 0.015));
+            state.vAngle = (state.vAngle + (targetAngle - state.angle) * 0.12) * 0.86;
+            state.angle += state.vAngle;
+
+            if (Math.abs(state.vx) + Math.abs(state.vy) < 0.08 && readout.textContent === 'SETTLING') {
+              readout.textContent = '3D PHYSICS';
+            }
+          } else {
+            state.x = restX;
+            state.y = restY;
+            state.angle = 0;
+            state.tiltX = 0;
+            state.tiltY = 0;
+            readout.textContent = 'STILL POSE';
+          }
+        } else {
+          // Gentle rotation while dragging
+          const dragAngle = Math.max(-0.45, Math.min(0.45, (state.x - anchorX) * -0.0022));
+          state.angle += (dragAngle - state.angle) * 0.25;
+        }
+
+        const cardW = cardWrap.offsetWidth || 248;
+        const posX = state.x - cardW / 2;
+        const posY = state.y;
+
+        cardWrap.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0) rotate(${(state.angle * 57.2958).toFixed(2)}deg)`;
+        card.style.transform = `rotateX(${state.tiltX.toFixed(1)}deg) rotateY(${state.tiltY.toFixed(1)}deg)`;
+
+        // Update curved woven lanyard strap Bezier path
+        const claspX = state.x + Math.sin(state.angle) * -6;
+        const claspY = state.y + 8;
+        const ctrlX = (anchorX + claspX) / 2 + (state.vx * 2.2);
+        const ctrlY = (anchorY + claspY) / 2 + 18;
+        const dFront = `M ${anchorX - 7} ${anchorY} Q ${ctrlX - 4} ${ctrlY} ${claspX} ${claspY}`;
+        const dBack  = `M ${anchorX + 7} ${anchorY} Q ${ctrlX + 6} ${ctrlY - 6} ${claspX} ${claspY}`;
+
+        strapBack.setAttribute('d', dBack);
+        strapFront.setAttribute('d', dFront);
+        strapStitch.setAttribute('d', dFront);
+        strapClasp.setAttribute('cx', claspX.toFixed(1));
+        strapClasp.setAttribute('cy', claspY.toFixed(1));
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    /* ========================================================================
+       5. SIGNATURE ENGINE B: SCROLL-EXPANDING HERO WINDOW
+       ======================================================================== */
+    function initScrollExpandingHero() {
+      const trigger = document.getElementById('hero-expand-trigger');
+      const frame = document.getElementById('hero-expand-frame');
+      if (!trigger || !frame) return;
+
+      let ticking = false;
+      function updateExpand() {
+        ticking = false;
+        if (!isMotionEnabled()) {
+          frame.style.setProperty('--expand-scale', '1');
+          frame.style.setProperty('--expand-radius', '20px');
+          return;
+        }
+        const rect = trigger.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        // Progress 0 when entering bottom of viewport -> 1 when centered
+        const raw = 1 - (rect.top - vh * 0.14) / (vh * 0.72);
+        const progress = Math.max(0, Math.min(1, raw));
+        const scale = 0.91 + progress * 0.09;
+        const radius = Math.round(30 - progress * 22);
+        frame.style.setProperty('--expand-scale', scale.toFixed(4));
+        frame.style.setProperty('--expand-radius', `${radius}px`);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateExpand);
+        }
+      }, { passive: true });
+
+      updateExpand();
+    }
+
+    /* ========================================================================
+       6. SIGNATURE ENGINE C: CURSOR-FOLLOWING CAPTION & CASE STUDY DRAWER
+       ======================================================================== */
+    let activeDrawerProjectIndex = 0;
+
+    function attachWorkRowInteractions() {
+      const caption = document.getElementById('cursor-caption');
+      const capTitle = document.getElementById('cursor-caption-title');
+      const capRole = document.getElementById('cursor-caption-role');
+      const panels = document.querySelectorAll('.work-panel');
+
+      panels.forEach(panel => {
+        panel.addEventListener('mouseenter', () => {
+          if (window.innerWidth < 1024) return;
+          capTitle.textContent = panel.dataset.captionTitle || '';
+          capRole.textContent = panel.dataset.captionRole || '';
+          caption.classList.add('visible');
+        });
+
+        panel.addEventListener('mouseleave', () => {
+          caption.classList.remove('visible');
+        });
+
+        panel.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const x = Math.min(window.innerWidth - 260, e.clientX + 18);
+          const y = Math.max(16, e.clientY - 22);
+          caption.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+        });
+
+        panel.addEventListener('click', () => {
+          caption.classList.remove('visible');
+          openProjectDrawer(panel.dataset.projectId);
+        });
+
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectDrawer(panel.dataset.projectId);
+          }
+        });
+      });
+    }
+
+    function openProjectDrawer(projectId) {
+      const idx = CV_DATA.projects.findIndex(p => p.id === projectId);
+      if (idx === -1) return;
+      activeDrawerProjectIndex = idx;
+      renderDrawerContent(CV_DATA.projects[idx]);
+
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('project-drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('project-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderDrawerContent(proj) {
+      document.getElementById('drawer-index').textContent = `CASE STUDY ${proj.index} / 0${CV_DATA.projects.length}`;
+      const imgUrl = resolveImageUrl(proj.imageUrl);
+      const body = document.getElementById('drawer-body');
+
+      body.innerHTML = `
+        <div class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden border" style="border-color: var(--border);">
+          ${imgUrl
+            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+            : buildProjectPosterSVG(proj)}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+            <span class="font-mono-meta text-[10px] px-2.5 py-1 rounded-full bg-black/50 border border-white/15">
+              ${escapeHtml(proj.category)}
+            </span>
+            <span class="font-mono-meta text-[10px] text-white/80">${escapeHtml(proj.year)}</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="drawer-title" class="text-2xl sm:text-3xl font-medium tracking-tight leading-tight">
+            ${escapeHtml(proj.title)}
+          </h2>
+          <div class="grid grid-cols-2 gap-4 mt-5 p-4 rounded-2xl border" style="background: var(--bg); border-color: var(--border);">
+            <div>
+              <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">ROLE</div>
+              <div class="text-sm font-medium mt-1">${escapeHtml(proj.role)}</div>
+            </div>
+            <div>
+              <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">LOCATION</div>
+              <div class="text-sm font-medium mt-1">${escapeHtml(proj.location)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-mono-meta text-[10px]" style="color: var(--accent);">SCOPE &amp; MANDATE</div>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+            ${escapeHtml(proj.scope)}
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-mono-meta text-[10px]" style="color: var(--accent);">KEY DELIVERABLES &amp; IMPACT</div>
+          <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+            ${proj.deliverables.map(d => `
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent);"></span>
+                <span>${escapeHtml(d)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          ${proj.tags.map(t => `
+            <span class="px-3 py-1 rounded-full text-xs font-medium border"
+                  style="background: var(--surface-2); border-color: var(--border); color: var(--text-primary);">
+              ${escapeHtml(t)}
+            </span>
+          `).join('')}
+        </div>
+
+        ${proj.liveUrl ? `
+          <div class="pt-2">
+            <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" class="p27-btn p27-btn-primary">
+              <span>Open Live Web App Suite</span>
+              <span class="arrow-shift">↗</span>
+            </a>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* ========================================================================
+       7. SIGNATURE ENGINE D: KINETIC 3D WORD WHEEL (DRAG + SCROLL VELOCITY)
+       ======================================================================== */
+    function initKineticWordWheel() {
+      const stage = document.getElementById('wheel-stage');
+      const cylinder = document.getElementById('wheel-cylinder');
+      if (!stage || !cylinder) return;
+
+      const words = CV_DATA.wheelDisciplines;
+      const count = words.length;
+      const stepDeg = 360 / count;
+      const radius = window.innerWidth < 640 ? 155 : 210;
+
+      cylinder.innerHTML = words.map((word, i) => `
+        <div class="wheel-item" style="transform: rotateX(${i * stepDeg}deg) translateZ(${radius}px);">
+          <span class="font-mono-meta text-xs" style="color: var(--accent);">${String(i + 1).padStart(2, '0')}</span>
+          <span>${escapeHtml(word)}</span>
+        </div>
+      `).join('');
+
+      let rotation = 0;
+      let velocity = 0.22;
+      let isDragging = false;
+      let lastY = 0;
+      let lastScrollY = window.scrollY;
+
+      // Scroll velocity excites wheel rotation
+      window.addEventListener('scroll', () => {
+        if (!isMotionEnabled()) return;
+        const delta = window.scrollY - lastScrollY;
+        lastScrollY = window.scrollY;
+        velocity += Math.max(-2.2, Math.min(2.2, delta * 0.045));
+      }, { passive: true });
+
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastY = e.clientY;
+        stage.classList.add('dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dy = e.clientY - lastY;
+        lastY = e.clientY;
+        rotation += dy * 0.48;
+        velocity = dy * 0.28;
+      });
+
+      function stopWheelDrag() {
+        isDragging = false;
+        stage.classList.remove('dragging');
+      }
+
+      stage.addEventListener('pointerup', stopWheelDrag);
+      stage.addEventListener('pointercancel', stopWheelDrag);
+
+      function animateWheel() {
+        if (isMotionEnabled()) {
+          if (!isDragging) {
+            rotation += velocity;
+            // Relax back toward gentle ambient tick speed (0.18 deg/frame)
+            velocity += (0.18 - velocity) * 0.04;
+          }
+          cylinder.style.transform = `rotateX(${rotation.toFixed(2)}deg)`;
+        } else {
+          cylinder.style.transform = 'rotateX(0deg)';
+        }
+        requestAnimationFrame(animateWheel);
+      }
+
+      requestAnimationFrame(animateWheel);
+    }
+
+    /* ========================================================================
+       8. CURSOR-REACTIVE VARIABLE TYPE, SIGNATURE & INTERSECTION OBSERVERS
+       ======================================================================== */
+    function initReactiveTypography() {
+      const heroTitle = document.getElementById('hero-reactive-title');
+      if (!heroTitle) return;
+      window.addEventListener('mousemove', (e) => {
+        if (!isMotionEnabled() || window.innerWidth < 768) return;
+        const ratio = e.clientX / window.innerWidth;
+        const weight = Math.round(440 + ratio * 180);
+        const tracking = (-0.045 + ratio * 0.015).toFixed(4);
+        heroTitle.style.fontWeight = String(weight);
+        heroTitle.style.letterSpacing = `${tracking}em`;
+      }, { passive: true });
+    }
+
+    function playSignatureAnimation() {
+      const paths = [
+        document.getElementById('signature-stroke-1'),
+        document.getElementById('signature-stroke-2'),
+        document.getElementById('signature-stroke-3')
+      ];
+      paths.forEach(p => { if (p) p.classList.remove('drawn'); });
+      requestAnimationFrame(() => {
+        paths.forEach((p, idx) => {
+          if (!p) return;
+          setTimeout(() => p.classList.add('drawn'), idx * 380);
+        });
+      });
+    }
+
+    function initObservers() {
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+
+      // Scramble Section Headings on View
+      const scrambleEls = document.querySelectorAll('.scramble-on-view');
+      const scrambleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            runTextScramble(entry.target, entry.target.dataset.text);
+            scrambleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.45 });
+      scrambleEls.forEach(el => scrambleObserver.observe(el));
+
+      // Nav Hover Scramble
+      document.querySelectorAll('.scramble-trigger').forEach(link => {
+        link.addEventListener('mouseenter', () => runTextScramble(link, link.dataset.text));
+      });
+
+      // Odometer Trigger on View
+      const odoGrid = document.getElementById('odometer-grid');
+      if (odoGrid) {
+        const odoObserver = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            triggerOdometers();
+            odoObserver.disconnect();
+          }
+        }, { threshold: 0.35 });
+        odoObserver.observe(odoGrid);
+      }
+
+      // Self-Writing Signature on View
+      const sigEl = document.getElementById('signature-stroke-1');
+      if (sigEl) {
+        const sigObserver = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            playSignatureAnimation();
+            sigObserver.disconnect();
+          }
+        }, { threshold: 0.4 });
+        sigObserver.observe(sigEl);
+      }
+    }
+
+    /* ========================================================================
+       9. THEME SWITCH, MOTION TOGGLE, LIVE CLOCK & CONTACT FORM (GAS READY)
+       ======================================================================== */
+    function initControls() {
+      // 1. Live Semarang Clock (WIB / Asia/Jakarta)
+      function updateClock() {
+        try {
+          const formatted = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+          document.getElementById('live-clock').textContent = formatted + ' WIB';
+        } catch (e) {
+          document.getElementById('live-clock').textContent = 'WIB';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // 2. Persistent Light/Dark Mode Switch
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        try { localStorage.setItem('p27_theme', theme); } catch (e) {}
+        if (theme === 'dark') {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('p27_theme') || 'dark';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Dark studio mode enabled' : 'Editorial light mode enabled');
+      });
+
+      // 3. Motion Toggle (Respects OS prefers-reduced-motion + manual override)
+      const motionOnIcon = document.getElementById('icon-motion-on');
+      const motionOffIcon = document.getElementById('icon-motion-off');
+
+      function applyMotion(mode) {
+        htmlEl.setAttribute('data-motion', mode);
+        try { localStorage.setItem('p27_motion', mode); } catch (e) {}
+        if (mode === 'on') {
+          motionOnIcon.classList.remove('hidden');
+          motionOffIcon.classList.add('hidden');
+        } else {
+          motionOnIcon.classList.add('hidden');
+          motionOffIcon.classList.remove('hidden');
+        }
+      }
+
+      let initialMotion = 'on';
+      try {
+        const storedMotion = localStorage.getItem('p27_motion');
+        if (storedMotion === 'on' || storedMotion === 'off') {
+          initialMotion = storedMotion;
+        } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          initialMotion = 'off';
+        }
+      } catch (e) {}
+      applyMotion(initialMotion);
+
+      document.getElementById('btn-motion-toggle').addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-motion') === 'on' ? 'off' : 'on';
+        applyMotion(next);
+        showToast(next === 'on' ? 'Kinetic motion enabled' : 'Reduced motion mode enabled');
+      });
+
+      // 4. Mobile Navigation Menu (Auto-closes after tap)
+      const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 5. Copy Email & Print PDF Triggers
+      const copyHeroBtn = document.getElementById('btn-copy-email-hero');
+      if (copyHeroBtn) {
+        copyHeroBtn.addEventListener('click', () => {
+          copyTextToClipboard(CV_DATA.profile.email, 'Email copied: ' + CV_DATA.profile.email);
+        });
+      }
+
+      const copyContactBtn = document.getElementById('btn-copy-email-contact');
+      if (copyContactBtn) {
+        copyContactBtn.addEventListener('click', () => {
+          copyTextToClipboard(CV_DATA.profile.email, 'Email copied: ' + CV_DATA.profile.email);
+        });
+      }
+
+      const printHeaderBtn = document.getElementById('btn-print-cv-header');
+      if (printHeaderBtn) {
+        printHeaderBtn.addEventListener('click', triggerPrintCV);
+      }
+
+      // 6. Signature Replay Button
+      const replaySigBtn = document.getElementById('btn-replay-signature');
+      if (replaySigBtn) {
+        replaySigBtn.addEventListener('click', playSignatureAnimation);
+      }
+
+      // 7. Expand / Collapse All Experience Roles
+      const toggleAllExpBtn = document.getElementById('btn-toggle-all-exp');
+      if (toggleAllExpBtn) {
+        let allExpanded = false;
+        toggleAllExpBtn.addEventListener('click', () => {
+          allExpanded = !allExpanded;
+          document.querySelectorAll('.exp-item').forEach(item => {
+            item.classList.toggle('open', allExpanded);
+          });
+          toggleAllExpBtn.textContent = allExpanded ? 'Collapse All Roles' : 'Expand All Roles';
+        });
+      }
+
+      // 8. Slide-Over Case Study Drawer Controls
+      document.getElementById('btn-close-drawer').addEventListener('click', closeProjectDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeProjectDrawer);
+
+      document.getElementById('btn-drawer-prev').addEventListener('click', () => {
+        const total = CV_DATA.projects.length;
+        activeDrawerProjectIndex = (activeDrawerProjectIndex - 1 + total) % total;
+        renderDrawerContent(CV_DATA.projects[activeDrawerProjectIndex]);
+      });
+
+      document.getElementById('btn-drawer-next').addEventListener('click', () => {
+        const total = CV_DATA.projects.length;
+        activeDrawerProjectIndex = (activeDrawerProjectIndex + 1) % total;
+        renderDrawerContent(CV_DATA.projects[activeDrawerProjectIndex]);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectDrawer();
+        }
+      });
+
+      // 9. Interactive Contact Form (Google Apps Script + Standalone Mailto Fallback)
+      const gasPill = document.getElementById('gas-status-pill');
+      const hasGasBackend = typeof google !== 'undefined' && google.script && google.script.run;
+
+      if (hasGasBackend && gasPill) {
+        try {
+          google.script.run
+            .withSuccessHandler((meta) => {
+              if (meta && meta.status === 'connected') {
+                gasPill.textContent = 'GAS CONNECTED';
+                gasPill.style.color = '#10B981';
+              }
+            })
+            .withFailureHandler(() => {
+              gasPill.textContent = 'DIRECT READY';
+            })
+            .getServerMeta();
+        } catch (err) {
+          gasPill.textContent = 'DIRECT READY';
+        }
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      const feedbackEl = document.getElementById('cf-feedback');
+      const submitBtn = document.getElementById('cf-submit-btn');
+      const submitLabel = document.getElementById('cf-submit-label');
+
+      function showFormFeedback(type, text) {
+        feedbackEl.classList.remove('hidden');
+        feedbackEl.textContent = text;
+        if (type === 'error') {
+          feedbackEl.style.borderColor = '#EF4444';
+          feedbackEl.style.background = 'rgba(239, 68, 68, 0.10)';
+          feedbackEl.style.color = '#EF4444';
+        } else {
+          feedbackEl.style.borderColor = '#10B981';
+          feedbackEl.style.background = 'rgba(16, 185, 129, 0.10)';
+          feedbackEl.style.color = '#10B981';
+        }
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('cf-name').value.trim();
+          const email = document.getElementById('cf-email').value.trim();
+          const subject = document.getElementById('cf-subject').value.trim() || 'Portfolio Inquiry';
+          const message = document.getElementById('cf-message').value.trim();
+
+          if (!name || !email || !message) {
+            showFormFeedback('error', 'Please complete your name, email address, and message.');
+            return;
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            showFormFeedback('error', 'Please enter a valid email address.');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Sending...';
+          if (gasPill) gasPill.textContent = 'SENDING';
+
+          const payload = { name, email, subject, message };
+
+          if (hasGasBackend) {
+            google.script.run
+              .withSuccessHandler((res) => {
+                submitBtn.disabled = false;
+                submitLabel.textContent = 'Send Message';
+                if (res && res.ok) {
+                  if (gasPill) {
+                    gasPill.textContent = 'SENT';
+                    gasPill.style.color = '#10B981';
+                  }
+                  showFormFeedback('success', res.message || 'Message received. Thank you for reaching out.');
+                  contactForm.reset();
+                  showToast('Message dispatched to ' + CV_DATA.profile.email);
+                } else {
+                  if (gasPill) gasPill.textContent = 'ERROR';
+                  showFormFeedback('error', (res && res.message) || 'Unable to send message right now.');
+                }
+              })
+              .withFailureHandler(() => {
+                submitBtn.disabled = false;
+                submitLabel.textContent = 'Send Message';
+                if (gasPill) gasPill.textContent = 'ERROR';
+                showFormFeedback('error', 'Server error. Please email directly at ' + CV_DATA.profile.email);
+              })
+              .submitContactMessage(payload);
+          } else {
+            // Standalone / Preview Mode: launch pre-filled mailto client smoothly
+            const mailtoUrl =
+              'mailto:' + encodeURIComponent(CV_DATA.profile.email) +
+              '?subject=' + encodeURIComponent('[Portfolio] ' + subject + ' — ' + name) +
+              '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message);
+
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitLabel.textContent = 'Send Message';
+              if (gasPill) gasPill.textContent = 'READY';
+              showFormFeedback('success', 'Opening your default email client to send directly to ' + CV_DATA.profile.email + '...');
+              window.location.href = mailtoUrl;
+            }, 350);
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       10. BOOTSTRAP APPLICATION ON DOM READY
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateProfile();
+      renderMetrics();
+      renderProjectFilters();
+      renderWorkRow();
+      renderResume();
+      renderSkills();
+      buildPrintCVSheet();
+      initControls();
+      initObservers();
+      initSplitHeroScrollShrink();
+      initLanyardPhysics();
+      initScrollExpandingHero();
+      initKineticWordWheel();
+      initReactiveTypography();
+    });
+  </script>
+</body>
+</html>
