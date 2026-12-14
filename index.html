@@ -299,7 +299,7 @@
     }
 
     .split-hero-photo-frame:hover img {
-      filter: grayscale(20%) contrast(1.03);
+      filter: grayscale(15%) contrast(1.03);
       transform: scale(1.03);
     }
 
@@ -324,7 +324,7 @@
     .lanyard-stage {
       position: relative;
       width: 100%;
-      min-height: 470px;
+      min-height: 525px;
       border-radius: 28px;
       background:
         radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 58%),
@@ -454,7 +454,7 @@
     }
 
     /* ==========================================================================
-       6. SIGNATURE COMPONENT C: EXPANDING WORK ROW + CURSOR-FOLLOWING CAPTION
+       7. SIGNATURE COMPONENT D: EXPANDING WORK ROW + CURSOR-FOLLOWING CAPTION
        ========================================================================== */
     .work-row-desktop {
       display: flex;
@@ -592,7 +592,7 @@
     }
 
     /* ==========================================================================
-       7. SIGNATURE COMPONENT D: KINETIC 3D WORD WHEEL (DRAGGABLE CYLINDER)
+       8. SIGNATURE COMPONENT E: KINETIC 3D WORD WHEEL (DRAGGABLE CYLINDER)
        ========================================================================== */
     .wheel-stage {
       position: relative;
@@ -638,7 +638,7 @@
     }
 
     /* ==========================================================================
-       8. SIGNATURE COMPONENT E: ODOMETER COUNTERS & SELF-WRITING SIGNATURE
+       9. SIGNATURE COMPONENT F: ODOMETER COUNTERS & SELF-WRITING SIGNATURE
        ========================================================================== */
     .odometer-wrap {
       display: inline-flex;
@@ -673,7 +673,7 @@
     }
 
     /* ==========================================================================
-       9. SCROLL REVEAL, ACCORDIONS, DRAWER & TOAST
+       10. SCROLL REVEAL, ACCORDIONS, DRAWER & TOAST
        ========================================================================== */
     .reveal {
       opacity: 0;
@@ -804,7 +804,7 @@
     }
 
     /* ==========================================================================
-       10. DEDICATED A4 EXECUTIVE PRINT CV STYLESHEET (@media print)
+       11. DEDICATED A4 EXECUTIVE PRINT CV STYLESHEET (@media print)
        ========================================================================== */
     #print-cv-sheet {
       display: none;
@@ -956,8 +956,8 @@
         <div class="flex flex-col gap-3">
           <a href="#about" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">01 · Overview</a>
           <a href="#work" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">02 · Selected Work</a>
-          <a href="#resume" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">03 · Résumé & Experience</a>
-          <a href="#skills" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">04 · Capabilities & Tools</a>
+          <a href="#resume" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">03 · Résumé &amp; Experience</a>
+          <a href="#skills" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">04 · Capabilities &amp; Tools</a>
           <a href="#contact" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">05 · Contact</a>
           <div class="pt-3 mt-2 border-t flex flex-wrap gap-2" style="border-color: var(--border);">
             <button type="button" class="p27-btn p27-btn-primary w-full justify-center" onclick="triggerPrintCV()">
@@ -970,7 +970,7 @@
 
     <!-- ======================================================================
          SECTION 1A: PERSONA 27 SPLIT-NAME SCROLL-SHRINKING PORTRAIT HERO
-         ("Amri [PHOTO] Imaduddin" — photo shrinks automatically on scroll down)
+         ("Amri [FOTO 1] Imaduddin" — photo shrinks automatically on scroll down)
          ====================================================================== -->
     <main id="top">
       <section id="split-hero-section" class="split-hero-section" aria-label="Amri Imaduddin Hero">
@@ -988,13 +988,13 @@
             </span>
           </div>
 
-          <!-- Center Split Typography + Scroll-Shrinking Portrait -->
+          <!-- Center Split Typography + Scroll-Shrinking Portrait (FOTO 1: foto1.jpg) -->
           <div class="container-p27 split-hero-stage">
             <span id="split-word-left" class="split-hero-word">Amri</span>
 
             <div id="split-hero-photo-frame" class="split-hero-photo-frame">
               <img id="hero-portrait-img" src="" alt="Amri Imaduddin Portrait" class="hidden" />
-              <!-- High-Contrast Monochrome Studio Portrait Placeholder (auto-hidden when photoUrl is set) -->
+              <!-- High-Contrast Monochrome Studio Portrait Placeholder (auto-hidden when foto1.jpg loads) -->
               <div id="hero-portrait-fallback" class="w-full h-full relative flex flex-col justify-between p-4 sm:p-5 select-none"
                    style="background: radial-gradient(circle at 50% 34%, #34343B 0%, #18181C 62%, #0E0E11 100%); color: #F5F4F0;">
                 <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 300 312" fill="none">
@@ -1106,7 +1106,7 @@
               </div>
             </div>
 
-            <!-- Right 5 Columns: 3D Throwable Lanyard Credential Stage (PERSONA 27 Signature) -->
+            <!-- Right 5 Columns: 3D Throwable Lanyard Credential Stage (FOTO 2: foto2.jpg) -->
             <div class="lg:col-span-5 flex flex-col gap-3 reveal">
               <div id="lanyard-stage" class="lanyard-stage">
                 <!-- Anchor Hardware Mount -->
@@ -1140,11 +1140,11 @@
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold" style="background: var(--accent); color: #FFF;">MANAGER</span>
                     </div>
 
-                    <!-- Profile Photo Frame (1:1 / 4:5 Editorial Portrait) -->
+                    <!-- Profile Photo Frame (FOTO 2: foto2.jpg) -->
                     <div class="relative w-full aspect-[4/4.2] rounded-xl overflow-hidden mb-3.5 border"
                          style="border-color: rgba(255,255,255,0.12); background: #222228;">
-                      <img id="lanyard-photo" src="" alt="Muhammad Amri Imaduddin Al Maghribi" class="w-full h-full object-cover hidden" />
-                      <!-- Built-in Architectural Portrait Fallback when photoUrl is empty -->
+                      <img id="lanyard-photo" src="" alt="Muhammad Amri Imaduddin Al Maghribi" class="w-full h-full object-cover hidden" style="object-position: center 20%;" />
+                      <!-- Built-in Architectural Portrait Fallback when foto2.jpg is not uploaded yet -->
                       <div id="lanyard-photo-fallback" class="w-full h-full flex flex-col items-center justify-between p-4 relative"
                            style="background: linear-gradient(145deg, #1E1F26 0%, #121216 55%, #2A1916 100%);">
                         <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 240 240" fill="none">
@@ -1347,7 +1347,7 @@
       </section>
 
       <!-- ====================================================================
-           SECTION 4: SELECTED WORK — INTERACTIVE EXPANDING ROW (7 CASE STUDIES)
+           SECTION 4: SELECTED WORK — INTERACTIVE EXPANDING ROW (6 CASE STUDIES)
            ==================================================================== -->
       <section id="work" class="section-p27">
         <div class="container-p27">
@@ -1606,7 +1606,7 @@
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="project-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="flex items-center justify-between px-6 py-5 border-b" style="border-color: var(--border);">
-      <div class="font-mono-meta text-[11px]" style="color: var(--accent);" id="drawer-index">CASE STUDY 01 / 07</div>
+      <div class="font-mono-meta text-[11px]" style="color: var(--accent);" id="drawer-index">CASE STUDY 01 / 06</div>
       <button type="button" id="btn-close-drawer" class="p27-icon-btn" aria-label="Close Case Study">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1642,9 +1642,8 @@
     /**
      * ========================================================================
      * 1. SINGLE SOURCE OF TRUTH — CV_DATA
-     * Ubah profil, email, nomor WhatsApp, URL foto profil, dan thumbnail proyek
-     * cukup di objek ini saja. Mendukung link gambar langsung maupun link share
-     * Google Drive (otomatis dikonversi oleh fungsi resolveImageUrl).
+     * Upload file bernama `foto1.jpg` dan `foto2.jpg` di folder utama GitHub
+     * (sejajar dengan index.html) agar langsung tampil otomatis!
      * ========================================================================
      */
     const CV_DATA = {
@@ -1657,8 +1656,10 @@
         linkedin: "https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id",
         email: "amriimaduddin@gmail.com",
         portfolioUrl: "https://facilityeast1.github.io",
-        /* GANTI URL FOTO PROFIL DI SINI — otomatis tampil di Hero Utama (yang mengecil saat scroll) & di 3D Lanyard Badge */
-        photoUrl: "",
+        /* FOTO 1: Tampil di Hero Pembuka ("Amri [FOTO 1] Imaduddin" yang mengecil saat scroll) */
+        heroPhotoUrl: "foto1.jpg",
+        /* FOTO 2: Tampil di Kartu ID Card 3D Lanyard yang bisa ditarik & dilempar */
+        lanyardPhotoUrl: "foto2.jpg",
         /* OPSIONAL: GANTI URL FOTO BANNER HERO FULL-BLEED DI SINI */
         heroBannerUrl: "",
         summary: "Results-driven Civil Engineering graduate and Facility Management leader with progressive expertise spanning multi-branch telecom infrastructure operations, MEP systems standardization, high-rise structural inspection, and national transportation engineering. Currently leading Facility Management for Area East 1 (Central Java & Yogyakarta) at PT. Supra Primatama Nusantara (Biznet), uniting rigorous civil and MEP governance with in-house web application automation to elevate operational uptime, regulatory safety compliance, and cost efficiency."
@@ -2065,6 +2066,31 @@
       el._scrambleRaf = requestAnimationFrame(step);
     }
 
+    /**
+     * Bind image element with safe graceful fallback to built-in placeholder
+     */
+    function bindImageWithFallback(imgEl, fallbackEl, rawUrl) {
+      const resolved = resolveImageUrl(rawUrl);
+      if (!imgEl || !resolved) return;
+
+      const showImage = () => {
+        imgEl.classList.remove('hidden');
+        if (fallbackEl) fallbackEl.classList.add('hidden');
+      };
+      const showFallback = () => {
+        imgEl.classList.add('hidden');
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+      };
+
+      imgEl.onload = showImage;
+      imgEl.onerror = showFallback;
+      imgEl.src = resolved;
+
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        showImage();
+      }
+    }
+
     /* ========================================================================
        3. HYDRATE UI & PRINT CV FROM `CV_DATA`
        ======================================================================== */
@@ -2091,33 +2117,19 @@
         document.getElementById('contact-apps-link').href = p.portfolioUrl;
       }
 
-      // Profile Photo in BOTH Opening Split-Hero & 3D Lanyard Credential
-      const resolvedPhoto = resolveImageUrl(p.photoUrl);
-      if (resolvedPhoto) {
-        const heroImg = document.getElementById('hero-portrait-img');
-        const heroFallback = document.getElementById('hero-portrait-fallback');
-        heroImg.src = resolvedPhoto;
-        heroImg.onload = () => {
-          heroImg.classList.remove('hidden');
-          heroFallback.classList.add('hidden');
-        };
-        heroImg.onerror = () => {
-          heroImg.classList.add('hidden');
-          heroFallback.classList.remove('hidden');
-        };
+      // FOTO 1: Opening Split-Hero ("Amri [foto1.jpg] Imaduddin")
+      bindImageWithFallback(
+        document.getElementById('hero-portrait-img'),
+        document.getElementById('hero-portrait-fallback'),
+        p.heroPhotoUrl || p.lanyardPhotoUrl
+      );
 
-        const img = document.getElementById('lanyard-photo');
-        const fallback = document.getElementById('lanyard-photo-fallback');
-        img.src = resolvedPhoto;
-        img.onload = () => {
-          img.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        };
-        img.onerror = () => {
-          img.classList.add('hidden');
-          fallback.classList.remove('hidden');
-        };
-      }
+      // FOTO 2: 3D Throwable Lanyard Credential ("foto2.jpg")
+      bindImageWithFallback(
+        document.getElementById('lanyard-photo'),
+        document.getElementById('lanyard-photo-fallback'),
+        p.lanyardPhotoUrl || p.heroPhotoUrl
+      );
 
       // Optional Hero Showcase Banner Image
       const resolvedBanner = resolveImageUrl(p.heroBannerUrl);
@@ -2582,7 +2594,7 @@
           anchorX: rect.width / 2,
           anchorY: 8,
           restX: rect.width / 2,
-          restY: Math.max(108, rect.height * 0.24)
+          restY: Math.max(62, rect.height * 0.12)
         };
       }
 
@@ -2634,7 +2646,7 @@
 
         // Clamp comfortably inside stage bounds
         state.x = Math.max(55, Math.min(stageRect.width - 55, px + state.grabOffsetX));
-        state.y = Math.max(40, Math.min(stageRect.height - 120, py + state.grabOffsetY));
+        state.y = Math.max(36, Math.min(stageRect.height - 130, py + state.grabOffsetY));
 
         // Capture throw momentum
         state.vx = dx * 0.92;
@@ -2774,7 +2786,6 @@
         }
         const rect = trigger.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        // Progress 0 when entering bottom of viewport -> 1 when centered
         const raw = 1 - (rect.top - vh * 0.14) / (vh * 0.72);
         const progress = Math.max(0, Math.min(1, raw));
         const scale = 0.91 + progress * 0.09;
@@ -2954,7 +2965,6 @@
       let lastY = 0;
       let lastScrollY = window.scrollY;
 
-      // Scroll velocity excites wheel rotation
       window.addEventListener('scroll', () => {
         if (!isMotionEnabled()) return;
         const delta = window.scrollY - lastScrollY;
@@ -2989,7 +2999,6 @@
         if (isMotionEnabled()) {
           if (!isDragging) {
             rotation += velocity;
-            // Relax back toward gentle ambient tick speed (0.18 deg/frame)
             velocity += (0.18 - velocity) * 0.04;
           }
           cylinder.style.transform = `rotateX(${rotation.toFixed(2)}deg)`;
@@ -3045,7 +3054,6 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
       revealEls.forEach(el => revealObserver.observe(el));
 
-      // Scramble Section Headings on View
       const scrambleEls = document.querySelectorAll('.scramble-on-view');
       const scrambleObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -3057,12 +3065,10 @@
       }, { threshold: 0.45 });
       scrambleEls.forEach(el => scrambleObserver.observe(el));
 
-      // Nav Hover Scramble
       document.querySelectorAll('.scramble-trigger').forEach(link => {
         link.addEventListener('mouseenter', () => runTextScramble(link, link.dataset.text));
       });
 
-      // Odometer Trigger on View
       const odoGrid = document.getElementById('odometer-grid');
       if (odoGrid) {
         const odoObserver = new IntersectionObserver((entries) => {
@@ -3074,7 +3080,6 @@
         odoObserver.observe(odoGrid);
       }
 
-      // Self-Writing Signature on View
       const sigEl = document.getElementById('signature-stroke-1');
       if (sigEl) {
         const sigObserver = new IntersectionObserver((entries) => {
