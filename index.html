@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amri Imaduddin — Facility Management Manager · Civil Engineer · Project Manager</title>
-  <meta name="description" content="Executive Portfolio & Interactive CV of Muhammad Amri Imaduddin Al Maghribi — Facility Management Manager East 1 (Central Java & DIY) at Biznet, Civil Engineer, and Operational Automation Builder." />
+  <meta name="description" content="Executive Portfolio & Interactive CV of Muhammad Amri Imaduddin Al Maghribi — Facility Management Manager East 1 (Central Java & DIY) at Biznet, Civil Engineer, and Infrastructure Project Manager." />
 
   <!-- Google Fonts: Inter (Variable), Instrument Serif (Editorial Italic), JetBrains Mono (Technical Tabular) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -475,6 +475,35 @@
       box-shadow: var(--shadow-card);
       will-change: transform, border-radius;
       transform-origin: center center;
+    }
+
+    .hero-banner-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-framer), transform 0.8s var(--ease-framer);
+    }
+
+    .hero-banner-photo.loaded {
+      opacity: 0.52;
+    }
+
+    .hero-banner-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        135deg,
+        rgba(12, 13, 18, 0.84) 0%,
+        rgba(18, 20, 27, 0.56) 52%,
+        rgba(28, 17, 15, 0.78) 100%
+      );
+      pointer-events: none;
     }
 
     /* ==========================================================================
@@ -999,7 +1028,7 @@
           <a href="#about" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">01 · Overview</a>
           <a href="#work" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">02 · Selected Work</a>
           <a href="#resume" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">03 · Résumé &amp; Experience</a>
-          <a href="#skills" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">04 · Capabilities &amp; Tools</a>
+          <a href="#skills" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">04 · Capabilities &amp; Stack</a>
           <a href="#contact" class="mobile-nav-link text-base font-medium py-1.5" style="color: var(--text-primary);">05 · Contact</a>
           <div class="pt-3 mt-2 border-t flex flex-wrap gap-2" style="border-color: var(--border);">
             <button type="button" class="p27-btn p27-btn-primary w-full justify-center" onclick="triggerPrintCV()">
@@ -1066,7 +1095,7 @@
           <!-- Bottom Hero Micro-Bar -->
           <div class="container-p27 flex flex-wrap items-center justify-between gap-4">
             <div class="font-mono-meta text-[10px] sm:text-[11px]" style="color: var(--text-muted);">
-              FACILITY MANAGEMENT · CIVIL ENGINEERING · OPERATIONAL AUTOMATION
+              FACILITY MANAGEMENT · CIVIL ENGINEERING · INFRASTRUCTURE GOVERNANCE
             </div>
             <a href="#executive-intro" class="font-mono-meta text-[10px] sm:text-[11px] inline-flex items-center gap-2 hover:underline" style="color: var(--text-primary);">
               <span>SCROLL TO EXPLORE</span>
@@ -1092,12 +1121,12 @@
 
                 <!-- Cursor-Reactive Editorial Display Headline -->
                 <h1 id="hero-reactive-title" class="display-hero font-medium tracking-tight reveal">
-                  Engineering <span class="font-serif-editorial" style="color: var(--accent);">resilient</span> facilities &amp; digital operations at scale.
+                  Engineering <span class="font-serif-editorial" style="color: var(--accent);">resilient</span> facilities &amp; infrastructure at scale.
                 </h1>
 
                 <!-- Full Name & Role Metadata -->
                 <p class="mt-6 text-base md:text-lg max-w-2xl leading-relaxed reveal" style="color: var(--text-secondary);" id="hero-subheadline">
-                  <strong style="color: var(--text-primary); font-weight: 600;">Muhammad Amri Imaduddin Al Maghribi</strong> — Facility Management Manager Area East 1 at PT. Supra Primatama Nusantara (Biznet), Civil Engineer, and Operational Automation Builder based in Semarang, Indonesia.
+                  <strong style="color: var(--text-primary); font-weight: 600;">Muhammad Amri Imaduddin Al Maghribi</strong> — Facility Management Manager Area East 1 at PT. Supra Primatama Nusantara (Biznet), Civil Engineer, and Infrastructure Project Manager based in Semarang, Indonesia.
                 </p>
               </div>
 
@@ -1117,12 +1146,16 @@
 
                   <a id="hero-linkedin-link" href="https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id" target="_blank" rel="noopener noreferrer" class="p27-btn">
                     <span>LinkedIn</span>
-                    <span class="arrow-shift">↗</span>
+                    <svg class="w-3.5 h-3.5 arrow-shift" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
                   </a>
 
                   <button type="button" onclick="triggerPrintCV()" class="p27-btn">
                     <span>PDF CV</span>
-                    <span class="arrow-shift">↓</span>
+                    <svg class="w-3.5 h-3.5 arrow-shift" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75" />
+                    </svg>
                   </button>
                 </div>
 
@@ -1134,14 +1167,16 @@
                   </div>
                   <div>
                     <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">CORE DISCIPLINE</div>
-                    <div class="text-sm font-medium mt-1">Civil · MEP · Ops Tech</div>
+                    <div class="text-sm font-medium mt-1">Civil · MEP · Project Mgmt</div>
                   </div>
                   <div class="col-span-2 sm:col-span-1">
-                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">PORTFOLIO SUITE</div>
+                    <div class="font-mono-meta text-[10px]" style="color: var(--text-muted);">PORTFOLIO / CV</div>
                     <a id="hero-suite-link" href="https://amriimaduddin.github.io/CV" target="_blank" rel="noopener noreferrer"
                        class="text-sm font-medium mt-1 inline-flex items-center gap-1 hover:underline" style="color: var(--accent);">
                       <span>amriimaduddin.github.io/CV</span>
-                      <span class="arrow-shift">↗</span>
+                      <svg class="w-3.5 h-3.5 arrow-shift shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                      </svg>
                     </a>
                   </div>
                 </div>
@@ -1274,19 +1309,19 @@
 
       <!-- ====================================================================
            SECTION 2: SCROLL-EXPANDING HERO SHOWCASE WINDOW
-           Opens smoothly from framed editorial window to full-bleed on scroll
+           Upload foto dengan nama: banner.jpeg (otomatis deteksi .jpeg/.jpg/.png/.webp)
            ==================================================================== -->
       <section class="hero-expand-wrapper" aria-label="Featured Operational Overview">
         <div class="container-p27" id="hero-expand-trigger">
           <div id="hero-expand-frame" class="hero-expand-frame">
             <div class="relative min-h-[340px] sm:min-h-[430px] lg:min-h-[510px] flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden"
                  style="background: linear-gradient(135deg, #121318 0%, #191B22 48%, #211715 100%); color: #F5F4F0;">
-              <!-- Optional Custom Hero Banner Image (controlled via CV_DATA.profile.heroBannerUrl) -->
-              <img id="hero-banner-img" src="" alt="Infrastructure & Facility Operations Showcase"
-                   class="absolute inset-0 w-full h-full object-cover opacity-35 hidden" />
+              <!-- FOTO BANNER: Upload ke GitHub dengan nama banner.jpeg (atau banner.jpg / banner.png) -->
+              <img id="hero-banner-img" src="" alt="Infrastructure & Facility Operations Showcase" class="hero-banner-photo" />
+              <div class="hero-banner-scrim"></div>
 
               <!-- Crisp Architectural Blueprint SVG Backdrop -->
-              <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" fill="none">
+              <svg class="absolute inset-0 z-[2] w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" fill="none">
                 <g stroke="rgba(255,255,255,0.22)" stroke-width="0.8">
                   <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200" />
                   <path d="M150 0V540M300 0V540M450 0V540M600 0V540M750 0V540M900 0V540M1050 0V540" />
@@ -1303,7 +1338,7 @@
                 <div class="font-mono-meta text-[11px] px-3 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-md">
                   OPERATIONAL COMMAND · AREA EAST 1
                 </div>
-                <div class="font-mono-meta text-[11px] text-white/65">
+                <div class="font-mono-meta text-[11px] text-white/75">
                   CENTRAL JAVA &amp; YOGYAKARTA · MULTI-BRANCH INFRASTRUCTURE
                 </div>
               </div>
@@ -1311,7 +1346,7 @@
               <!-- Bottom Statement Inside Showcase -->
               <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-16">
                 <div class="lg:col-span-8">
-                  <p class="font-mono-meta text-[11px] mb-2" style="color: #F26040;">CIVIL RIGOR × DIGITAL AUTOMATION</p>
+                  <p class="font-mono-meta text-[11px] mb-2" style="color: #F26040;">CIVIL RIGOR × OPERATIONAL EXCELLENCE</p>
                   <h2 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-medium tracking-tight leading-[1.12] text-white">
                     From high-rise structural inspection &amp; national toll corridors to <span class="font-serif-editorial text-[#F26040]">zero-downtime</span> multi-branch MEP operations.
                   </h2>
@@ -1319,7 +1354,9 @@
                 <div class="lg:col-span-4 lg:text-right">
                   <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111113] text-sm font-medium hover:bg-[#E54D2E] hover:text-white transition-colors">
                     <span>Explore 5 Case Studies</span>
-                    <span class="arrow-shift">↗</span>
+                    <svg class="w-3.5 h-3.5 arrow-shift" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
                   </a>
                 </div>
               </div>
@@ -1375,7 +1412,7 @@
                   <!-- Injected from CV_DATA -->
                 </p>
                 <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-                  Bridging classical civil engineering discipline (<span class="font-mono-meta text-xs">SNI 2847:2019 · SNI 1726:2019</span>) with modern facility leadership and custom Google Apps Script / web application ecosystems—transforming reactive branch maintenance into structured, measurable, and audit-ready engineering operations.
+                  Bridging classical civil engineering discipline (<span class="font-mono-meta text-xs">SNI 2847:2019 · SNI 1726:2019 · SNI 1727:2020</span>) with regional facility leadership, cost engineering, and end-to-end project governance—transforming multi-branch operations into structured, safe, and audit-ready engineering standards.
                 </p>
               </div>
 
@@ -1518,11 +1555,11 @@
                 <div class="font-mono-meta text-[11px] mb-3" style="color: var(--accent);">06 / GET IN TOUCH</div>
                 <h2 class="section-heading font-medium scramble-on-view" data-text="Let’s Connect">Let’s Connect</h2>
                 <p class="mt-4 text-base leading-relaxed" style="color: var(--text-secondary);">
-                  Available for executive discussions on multi-branch facility management, MEP reliability engineering, infrastructure project governance, and operational automation systems.
+                  Available for executive discussions on multi-branch facility management, MEP reliability engineering, civil construction supervision, and infrastructure project governance.
                 </p>
               </div>
 
-              <!-- Direct Channels (Email & LinkedIn Only — No Phone Number) -->
+              <!-- Direct Channels (Email, LinkedIn & Portfolio CV — No Phone Number) -->
               <div class="space-y-3">
                 <div class="p-4 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--surface-1); border-color: var(--border);">
                   <div class="min-w-0">
@@ -1535,7 +1572,10 @@
                   <div class="flex items-center gap-2 shrink-0">
                     <button type="button" id="btn-copy-email-contact" class="p27-btn text-xs">Copy</button>
                     <a id="contact-mailto-btn" href="mailto:amriimaduddin@gmail.com" class="p27-btn p27-btn-primary text-xs">
-                      Email <span class="arrow-shift">↗</span>
+                      <span>Email</span>
+                      <svg class="w-3 h-3 arrow-shift" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                      </svg>
                     </a>
                   </div>
                 </div>
@@ -1548,16 +1588,20 @@
                       <div class="font-mono-meta text-[9px]" style="color: var(--text-muted);">PROFILE</div>
                       <span class="text-sm font-medium">LinkedIn</span>
                     </div>
-                    <span class="arrow-shift">↗</span>
+                    <svg class="w-4 h-4 arrow-shift" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
                   </a>
                   <a id="contact-apps-link" href="https://amriimaduddin.github.io/CV" target="_blank" rel="noopener noreferrer"
                      class="p-4 rounded-2xl border flex items-center justify-between hover:border-[var(--border-strong)] transition-colors"
                      style="background: var(--surface-1); border-color: var(--border);">
                     <div>
-                      <div class="font-mono-meta text-[9px]" style="color: var(--text-muted);">SYSTEMS</div>
-                      <span class="text-sm font-medium">Web Apps</span>
+                      <div class="font-mono-meta text-[9px]" style="color: var(--text-muted);">PORTFOLIO</div>
+                      <span class="text-sm font-medium">Web CV</span>
                     </div>
-                    <span class="arrow-shift">↗</span>
+                    <svg class="w-4 h-4 arrow-shift" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
                   </a>
                 </div>
               </div>
@@ -1639,7 +1683,9 @@
     <span id="cursor-caption-title">Project Title</span>
     <span style="opacity: 0.55;">·</span>
     <span id="cursor-caption-role" style="opacity: 0.8;">Role</span>
-    <span>↗</span>
+    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+    </svg>
   </div>
 
   <!-- ========================================================================
@@ -1684,28 +1730,29 @@
     /**
      * ========================================================================
      * 1. SINGLE SOURCE OF TRUTH — CV_DATA
-     * - Foto Hero Atas  : foto1.jpeg (otomatis mendeteksi .jpeg / .jpg / .png)
-     * - Foto 3D Lanyard : foto2.jpeg (otomatis mendeteksi .jpeg / .jpg / .png)
-     * - Foto 5 Proyek   : proyek1.jpeg s/d proyek5.jpeg (otomatis .jpeg/.jpg/.png)
+     * - Foto Hero Atas   : foto1.jpeg   (otomatis deteksi .jpeg / .jpg / .png / .webp)
+     * - Foto 3D Lanyard  : foto2.jpeg   (otomatis deteksi .jpeg / .jpg / .png / .webp)
+     * - Foto Banner Hero : banner.jpeg  (otomatis deteksi .jpeg / .jpg / .png / .webp)
+     * - Foto 5 Proyek    : proyek1.jpeg s/d proyek5.jpeg (otomatis .jpeg/.jpg/.png/.webp)
      * ========================================================================
      */
     const CV_DATA = {
       profile: {
         fullName: "Muhammad Amri Imaduddin Al Maghribi",
         brandName: "Amri Imaduddin",
-        headline: "Facility Management Manager East 1 · Civil Engineer · Operational Automation",
+        headline: "Facility Management Manager East 1 · Civil Engineer · Project Manager",
         statusBadge: "Facility Management Manager at Biznet (Central Java & DIY)",
         location: "Semarang, Central Java, Indonesia",
         linkedin: "https://www.linkedin.com/in/amriimaduddin?originalSubdomain=id",
         email: "amriimaduddin@gmail.com",
-        portfolioUrl: "https://amriimaduddin.github.io/CV/",
+        portfolioUrl: "https://amriimaduddin.github.io/CV",
         /* FOTO 1: Hero Pembuka ("Amri [FOTO 1] Imaduddin") */
         heroPhotoUrl: "foto1.jpeg",
         /* FOTO 2: Kartu ID 3D Lanyard */
         lanyardPhotoUrl: "foto2.jpeg",
-        /* OPSIONAL: Foto Banner Hero Full-Bleed */
-        heroBannerUrl: "",
-        summary: "Results-driven Civil Engineering graduate and Facility Management leader with progressive expertise spanning multi-branch telecom infrastructure operations, MEP systems standardization, high-rise structural inspection, and national transportation engineering. Currently leading Facility Management for Area East 1 (Central Java & Yogyakarta) at PT. Supra Primatama Nusantara (Biznet), uniting rigorous civil and MEP governance with in-house web application automation to elevate operational uptime, regulatory safety compliance, and cost efficiency."
+        /* FOTO BANNER: Kotak "Operational Command · Area East 1" (upload nama: banner.jpeg) */
+        heroBannerUrl: "banner.jpeg",
+        summary: "Results-driven Civil Engineering graduate and Facility Management leader with progressive expertise spanning multi-branch telecom infrastructure operations, MEP systems standardization, high-rise structural inspection, and national transportation engineering. Currently leading Facility Management for Area East 1 (Central Java & Yogyakarta) at PT. Supra Primatama Nusantara (Biznet), combining civil and structural engineering rigor with strategic vendor governance to drive operational reliability, safety compliance, and cost efficiency."
       },
 
       metrics: [
@@ -1719,13 +1766,13 @@
         "FACILITY MANAGEMENT",
         "MEP STANDARDIZATION",
         "CIVIL ENGINEERING",
-        "GOOGLE APPS SCRIPT",
+        "PROJECT GOVERNANCE",
         "HVAC & ELECTRICAL PANELS",
         "SNI 2847:2019 STRUCTURAL",
         "BOQ / RAB & AHSP",
         "FIRE SAFETY & UPS",
-        "MULTI-BRANCH OPERATIONS",
-        "OPERATIONAL AUTOMATION"
+        "HSE / K3 COMPLIANCE",
+        "MULTI-BRANCH OPERATIONS"
       ],
 
       experience: [
@@ -1740,7 +1787,7 @@
             "Spearhead regional facility management operations across Central Java and Yogyakarta (DIY), leading Facility Supervisors (SPV) and Field Engineers to safeguard continuous uptime across multi-city branch and core network facilities.",
             "Standardize reliability and preventive maintenance protocols for mission-critical MEP infrastructure: electrical distribution panels, Daikin HVAC systems, UPS & backup power generators, and fire protection compliance (APAR & life-safety governance).",
             "Direct OPEX and CAPEX budget planning, strategic vendor centralization, preventive maintenance contract negotiations, and executive reporting/escalation to the VP of Service Delivery.",
-            "Architected and deployed the internal Facility East 1 Command Center ecosystem (Google Apps Script & GitHub Pages)—integrating branch issue tracking, electrical panel monitoring, automated UPS battery PDF reporting, AHSP BOQ/RAB calculators, and an AI Troubleshooting Assistant for field technicians."
+            "Standardize building audit documentation, branch issue governance, electrical panel monitoring, UPS battery maintenance reporting, and AHSP/BOQ cost estimation workflows across regional field teams."
           ]
         },
         {
@@ -1968,15 +2015,15 @@
         },
         {
           index: "03",
-          category: "Digital & Automation",
-          description: "Building custom internal engineering tools that eliminate manual reporting bottlenecks.",
+          category: "Project Governance & Infrastructure",
+          description: "Disciplined construction supervision, cost control, and regulatory compliance from site survey to formal handover.",
           items: [
-            "Google Apps Script Web Apps",
-            "HTML5 / CSS3 / Vanilla JS",
-            "GitHub Pages Deployment",
-            "Automated PDF Reporting",
-            "Operational Dashboard Architecture",
-            "AI Field Troubleshooting Workflows"
+            "Construction Management & Scheduling",
+            "HSE / K3 & Regulatory Compliance",
+            "Contractor Supervision & BAST Handover",
+            "Building Feasibility & Technical Audits",
+            "Water Resources & Irrigation (P3-TGAI)",
+            "Cost Control & Procurement Strategy"
           ]
         }
       ]
@@ -1989,7 +2036,6 @@
       if (!url || typeof url !== 'string') return '';
       const trimmed = url.trim();
       if (!trimmed) return '';
-      // Otomatis konversi link share Google Drive menjadi direct image URL
       const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
       if (trimmed.includes('drive.google.com') && driveMatch && driveMatch[1]) {
         return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
@@ -2182,14 +2228,11 @@
         document.getElementById('lanyard-photo-fallback')
       );
 
-      // Optional Hero Showcase Banner Image
-      const resolvedBanner = resolveImageUrl(p.heroBannerUrl);
-      if (resolvedBanner) {
-        const bImg = document.getElementById('hero-banner-img');
-        bImg.src = resolvedBanner;
-        bImg.onload = () => bImg.classList.remove('hidden');
-        bImg.onerror = () => bImg.classList.add('hidden');
-      }
+      // FOTO BANNER: Scroll-Expanding Showcase Window ("banner.jpeg")
+      loadSmartImage(
+        document.getElementById('hero-banner-img'),
+        p.heroBannerUrl
+      );
 
       document.getElementById('footer-year').textContent = new Date().getFullYear();
     }
@@ -2342,7 +2385,10 @@
                 <div class="flex items-center justify-between pt-2 border-t border-white/15">
                   <span class="text-xs font-medium text-white/95">${escapeHtml(proj.role)}</span>
                   <span class="inline-flex items-center gap-1 text-xs font-mono-meta text-[#F26040]">
-                    CASE STUDY <span class="arrow-shift">↗</span>
+                    <span>CASE STUDY</span>
+                    <svg class="w-3.5 h-3.5 arrow-shift" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
                   </span>
                 </div>
               </div>
@@ -2351,7 +2397,6 @@
         `;
       }).join('');
 
-      // Aktifkan smart loader untuk setiap foto proyek
       container.querySelectorAll('img[data-smart-src]').forEach(img => {
         loadSmartImage(img, img.dataset.smartSrc);
       });
@@ -2533,7 +2578,7 @@
         </section>
 
         <section class="print-section">
-          <div class="print-section-title">Core Competencies &amp; Tools</div>
+          <div class="print-section-title">Core Competencies &amp; Disciplines</div>
           ${CV_DATA.skills.map(s => `
             <div style="margin-bottom:3.5pt; font-size:8.6pt;">
               <strong>${escapeHtml(s.category)}:</strong> <span style="color:#27272A;">${escapeHtml(s.items.join(' · '))}</span>
@@ -2956,15 +3001,6 @@
             </span>
           `).join('')}
         </div>
-
-        ${proj.liveUrl ? `
-          <div class="pt-2">
-            <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" class="p27-btn p27-btn-primary">
-              <span>Open Live Web App Suite</span>
-              <span class="arrow-shift">↗</span>
-            </a>
-          </div>
-        ` : ''}
       `;
 
       loadSmartImage(document.getElementById('drawer-project-photo'), proj.imageUrl);
